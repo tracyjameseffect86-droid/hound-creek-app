@@ -93,6 +93,16 @@
       }
     }
   </style>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#f59e0b">
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
+  
 </head>
 <body class="bg-obsidian text-slate-100 min-h-screen overflow-x-hidden selection:bg-amberMT/30 selection:text-amberMT-light">
 
