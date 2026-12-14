@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en" class="dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hound Creek Catering LLC — Helena, MT</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            cardBg: '#111827',
+            cardBorder: '#1f2937',
+            amberMT: {
+              DEFAULT: '#f59e0b',
+              light: '#fbbf24',
+              dark: '#d97706',
+            },
+            tealMT: {
+              DEFAULT: '#14b8a6',
+              light: '#2dd4bf',
+              dark: '#0d9488',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      background-color: #090d16;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background-color: #111827;
+      border: 1px solid #1f2937;
+    }
+
+    .glass-bar {
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Google Pay authentic dark button */
+    .gpay-btn {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.18s ease;
+    }
+    .gpay-btn:hover {
+      background: #141414;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #090d16 !important; }
+      .no-print { display: none !important; }
+      .print-area {
+        display: block !important;
+        background: #ffffff !important;
+        color: #090d16 !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .print-area * {
+        color: #090d16 !important;
+        border-color: #cbd5e1 !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 min-h-screen overflow-x-hidden selection:bg-amberMT/30 selection:text-amberMT-light">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="no-print sticky top-0 z-40 glass-bar border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <!-- Row 1: Brand + Google Cloud Sync Badge + Admin Bell -->
+      <div class="flex items-center justify-between gap-2 w-full lg:w-auto">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-cardBg border border-amberMT/40 flex items-center justify-center shrink-0 shadow-lg shadow-amberMT/5">
+            <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hound Creek Emblem">
+              <path d="M5 24L14 11L20 19L26 9L35 24" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 29.5C10.5 27 14.5 32 20 29.5C25.5 27 29.5 32 34 29.5" stroke="#14b8a6" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight truncate">Hound Creek Catering LLC</h1>
+            <p class="text-[11px] font-mono text-slate-400 leading-tight mt-0.5 truncate">Helena, MT • 300-Mi Radius</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Firebase Cloud Sync Status -->
+          <span id="cloud-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono font-semibold text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="cloud-sync-label">FIREBASE SYNC</span>
+          </span>
+
+          <!-- Admin Notification Bell -->
+          <button id="header-bell-btn" onclick="toggleNotificationsDrawer()" class="hidden relative w-10 h-10 rounded-xl bg-cardBg hover:bg-slate-800 border border-cardBorder flex items-center justify-center text-slate-200 transition" aria-label="Notifications">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span id="bell-badge" class="hidden absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold flex items-center justify-center border-2 border-obsidian">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Two Distinct Sides Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-cardBg rounded-xl border border-cardBorder w-full lg:w-[300px]">
+        <button onclick="switchSide('client')" id="side-btn-client" class="min-h-[38px] px-3 rounded-lg text-xs sm:text-sm font-bold text-center transition">
+          Client Side
+        </button>
+        <button onclick="switchSide('admin')" id="side-btn-admin" class="min-h-[38px] px-3 rounded-lg text-xs sm:text-sm font-bold text-center transition">
+          Admin Side
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SHELL ==================== -->
+  <div class="max-w-7xl mx-auto flex min-h-[calc(100vh-5.5rem)]">
+
+    <!-- DESKTOP ADMIN SIDEBAR (Strictly hidden on mobile/tablet < 1024px) -->
+    <aside id="admin-desktop-sidebar" class="no-print hidden w-64 shrink-0 border-r border-cardBorder p-5 flex-col gap-1.5">
+      <div class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-500">Admin Operations</div>
+      <button onclick="switchAdminTab('planner')" id="dtab-planner" class="w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Planner
+        </span>
+      </button>
+      <button onclick="switchAdminTab('payments')" id="dtab-payments" class="w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          Payments
+        </span>
+        <span id="dtab-badge-unpaid" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-amberMT/15 text-amberMT-light">0</span>
+      </button>
+      <button onclick="switchAdminTab('dispatch')" id="dtab-dispatch" class="w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Dispatch
+        </span>
+      </button>
+      <button onclick="switchAdminTab('gemini')" id="dtab-gemini" class="w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-tealMT-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          Gemini AI
+        </span>
+        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-tealMT/15 text-tealMT-light">AI</span>
+      </button>
+      <button onclick="switchAdminTab('more')" id="dtab-more" class="w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          More
+        </span>
+        <span id="dtab-badge-leads" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-slate-300">0</span>
+      </button>
+
+      <!-- Google Stack Mini Badge -->
+      <div class="mt-4 p-3 rounded-xl bg-obsidian border border-cardBorder space-y-1.5">
+        <div class="text-[10px] font-mono uppercase text-slate-500">Google Cloud Stack</div>
+        <div class="flex flex-wrap gap-1">
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[9px] font-mono">Firebase</span>
+          <span class="px-1.5 py-0.5 rounded bg-tealMT/10 text-tealMT-light text-[9px] font-mono">Gemini AI</span>
+          <span class="px-1.5 py-0.5 rounded bg-amberMT/10 text-amberMT-light text-[9px] font-mono">Maps</span>
+          <span class="px-1.5 py-0.5 rounded bg-white/10 text-white text-[9px] font-mono">G Pay</span>
+        </div>
+      </div>
+
+      <!-- Signed-in User Mini Card -->
+      <div class="mt-auto pt-4 border-t border-cardBorder">
+        <div id="sidebar-user-card" class="card rounded-2xl p-3.5 space-y-2"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="flex-1 w-full min-w-0 p-4 sm:p-6 pb-24 lg:pb-10">
+
+      <!-- ============================================================ -->
+      <!-- 1. CLIENT SIDE (MY BEO | PAYMENT PORTAL | RIVER GUIDES)      -->
+      <!-- ============================================================ -->
+      <section id="view-client-side" class="hidden space-y-5">
+        <!-- Desktop 3-Tab Client Nav (hidden on mobile because mobile uses bottom bar) -->
+        <div class="no-print hidden lg:grid grid-cols-3 gap-1.5 p-1.5 card rounded-2xl max-w-xl mx-auto">
+          <button onclick="switchClientTab('beo')" id="ctab-d-beo" class="min-h-[42px] rounded-xl text-sm font-bold transition">My BEO</button>
+          <button onclick="switchClientTab('pay')" id="ctab-d-pay" class="min-h-[42px] rounded-xl text-sm font-bold transition">Payment Portal</button>
+          <button onclick="switchClientTab('guides')" id="ctab-d-guides" class="min-h-[42px] rounded-xl text-sm font-bold transition">River Guides</button>
+        </div>
+
+        <!-- CLIENT TAB A: MY BEO -->
+        <div id="client-tab-beo" class="space-y-4">
+          <div id="client-beo-gate" class="max-w-lg mx-auto card rounded-2xl p-6 text-center space-y-5">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amberMT/15 border border-amberMT/35 flex items-center justify-center">
+              <svg class="w-6 h-6 text-amberMT" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white">Open Your Digital BEO</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">View your rustic Montana menu, live kitchen prep status, timeline, sign off, or pay your balance.</p>
+            </div>
+
+            <form onsubmit="handleClientCodeSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="client-code-input" type="text" required placeholder="Access Code (e.g. HC-2026)" class="flex-1 min-h-[46px] bg-obsidian border border-cardBorder rounded-xl px-4 text-center sm:text-left font-mono text-sm uppercase tracking-wider text-white focus:border-amberMT focus:outline-none" />
+              <button type="submit" class="min-h-[46px] px-6 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-sm transition">
+                Open BEO
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-cardBorder">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2.5">1-Tap Demo BEO Codes</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="openClientBeoByCode('HC-2026')" class="min-h-[40px] px-3.5 rounded-xl bg-obsidian hover:bg-amberMT/15 border border-cardBorder hover:border-amberMT/40 text-xs font-mono font-semibold text-amberMT-light transition">HC-2026</button>
+                <button onclick="openClientBeoByCode('HC-2027')" class="min-h-[40px] px-3.5 rounded-xl bg-obsidian hover:bg-amberMT/15 border border-cardBorder hover:border-amberMT/40 text-xs font-mono font-semibold text-amberMT-light transition">HC-2027</button>
+                <button onclick="openClientBeoByCode('HC-RIVER1')" class="min-h-[40px] px-3.5 rounded-xl bg-obsidian hover:bg-tealMT/15 border border-cardBorder hover:border-tealMT/40 text-xs font-mono font-semibold text-tealMT-light transition">HC-RIVER1</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="client-beo-dossier" class="hidden max-w-4xl mx-auto space-y-4"></div>
+        </div>
+
+        <!-- CLIENT TAB B: PAYMENT PORTAL -->
+        <div id="client-tab-pay" class="hidden max-w-3xl mx-auto space-y-4">
+          <div class="card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono text-[10px] font-bold">G Pay</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold">Stripe</span>
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px] font-bold">OnePay</span>
+              </div>
+              <h2 class="text-lg font-bold text-white mt-1.5">Client Payment Portal</h2>
+              <p class="text-xs text-slate-400">Select your BEO to pay your 50% deposit, remaining balance, or custom amount.</p>
+            </div>
+            <select id="pay-beo-select" onchange="selectPaymentBeo(this.value)" class="min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-xs sm:text-sm font-mono text-white focus:border-amberMT focus:outline-none">
+            </select>
+          </div>
+
+          <div id="client-payment-body" class="space-y-4"></div>
+        </div>
+
+        <!-- CLIENT TAB C: RIVER GUIDES -->
+        <div id="client-tab-guides" class="hidden space-y-4">
+          <div class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-tealMT"></span>
+                <h2 class="text-base sm:text-lg font-bold text-white">Fly-Fishing Guides & Outfitters</h2>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Missouri River (Craig, Wolf Creek, Holter Dam, Cascade) & Blackfoot River drops.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1 p-1 bg-obsidian rounded-xl border border-cardBorder sm:w-64">
+              <button onclick="switchGuideSubTab('plans')" id="gsub-plans" class="min-h-[38px] rounded-lg text-xs font-bold transition">Daily Plans</button>
+              <button onclick="switchGuideSubTab('book')" id="gsub-book" class="min-h-[38px] rounded-lg text-xs font-bold transition">Book River Drop</button>
+            </div>
+          </div>
+
+          <div id="guide-sub-plans" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <div id="guide-sub-book" class="hidden max-w-2xl mx-auto card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base font-bold text-white">Book River Catering Drop</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Syncs straight to Admin Planner & Payment Ledger with Google Maps leave-kitchen timing.</p>
+            <form onsubmit="handleRiverBooking(event, false)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Guide / Outfitter Name *</label>
+                  <input id="rb-guide" type="text" required placeholder="e.g. Big Sky Anglers" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-tealMT focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">River & Launch Site *</label>
+                  <select id="rb-ramp" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-tealMT focus:outline-none">
+                    <option value="Craig Boat Ramp, Craig, MT">Missouri River — Craig Boat Ramp</option>
+                    <option value="Wolf Creek Bridge, Wolf Creek, MT">Missouri River — Wolf Creek Bridge</option>
+                    <option value="Holter Dam Put-In, Wolf Creek, MT">Missouri River — Holter Dam Put-In</option>
+                    <option value="Pelican Point, Cascade, MT">Missouri River — Cascade Pelican Point</option>
+                    <option value="Johnsrud Park, Blackfoot River, Missoula, MT">Blackfoot River — Johnsrud Park</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Date *</label>
+                  <input id="rb-date" type="date" required class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm font-mono text-white focus:border-tealMT focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Put-In Time *</label>
+                  <input id="rb-time" type="time" value="07:00" required class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm font-mono text-white focus:border-tealMT focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Package Type *</label>
+                  <select id="rb-pkg" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-tealMT focus:outline-none">
+                    <option value="Hot Breakfast Burritos & Coffee ($28/angler)">Hot Breakfast Burritos & Coffee ($28)</option>
+                    <option value="Riverside Shore Lunch Cooler ($45/angler)">Riverside Shore Lunch Cooler ($45)</option>
+                    <option value="Full-Day Drift Boat Cooler Box ($65/angler)">Full-Day Drift Boat Cooler Box ($65)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Angler Count *</label>
+                  <input id="rb-anglers" type="number" min="1" max="50" value="6" required class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm font-mono text-white focus:border-tealMT focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Dietary & Cooler Notes</label>
+                <textarea id="rb-notes" rows="2" placeholder="e.g. 2 labeled boat coolers, 1 gluten-free wrap, hot coffee thermos..." class="w-full bg-obsidian border border-cardBorder rounded-xl p-3.5 text-sm text-white focus:border-tealMT focus:outline-none"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="submit" class="w-full min-h-[46px] rounded-xl bg-tealMT hover:bg-tealMT-light text-obsidian font-bold text-sm transition">
+                  Book & Pay Later
+                </button>
+                <button type="button" onclick="handleRiverBooking(event, true)" class="w-full min-h-[46px] rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-sm transition">
+                  Book & Pay Now (G Pay / Card)
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 2. ADMIN SIDE (AUTH GATE + 5-TAB OPERATIONS CENTER)          -->
+      <!-- ============================================================ -->
+      <section id="view-admin-side" class="space-y-5">
+
+        <!-- AUTH GATE -->
+        <div id="admin-auth-gate" class="max-w-md mx-auto card rounded-2xl p-6 space-y-5 mt-2 sm:mt-6">
+          <div class="text-center space-y-1.5">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amberMT/15 border border-amberMT/35 flex items-center justify-center mb-3">
+              <svg class="w-6 h-6 text-amberMT" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h2 class="text-xl font-bold text-white">Admin & Staff Access</h2>
+            <p class="text-xs text-slate-400">Sign in or create a staff account. Deleted accounts are revoked immediately.</p>
+          </div>
+
+          <div id="auth-revoked-banner" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300 font-semibold">
+            Access Revoked — Account Deleted by Owner.
+          </div>
+
+          <div class="grid grid-cols-2 gap-1 p-1 bg-obsidian rounded-xl border border-cardBorder">
+            <button onclick="switchAuthMode('signin')" id="auth-tab-signin" class="min-h-[40px] rounded-lg text-xs font-bold transition">Sign In</button>
+            <button onclick="switchAuthMode('signup')" id="auth-tab-signup" class="min-h-[40px] rounded-lg text-xs font-bold transition">Create Staff Account</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Email</label>
+              <input id="si-email" type="email" required placeholder="you@houndcreekcateringmt.com" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-amberMT focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Password</label>
+              <input id="si-pass" type="password" required placeholder="••••••••" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-amberMT focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full min-h-[46px] rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-sm transition">
+              Sign In
+            </button>
+            <div class="pt-3 border-t border-cardBorder">
+              <button type="button" onclick="ownerQuickLogin()" class="w-full min-h-[46px] rounded-xl bg-white/5 hover:bg-white/10 border border-amberMT/35 text-amberMT-light font-bold text-xs transition flex items-center justify-center gap-2">
+                <span>⚡ Owner Quick Login (Tracy Hanson — Admin)</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Create Staff Account Form -->
+          <form id="form-signup" onsubmit="handleSignUp(event)" class="hidden space-y-3.5">
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Full Name *</label>
+              <input id="su-name" type="text" required placeholder="e.g. Morgan Taylor" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-amberMT focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Role *</label>
+              <select id="su-role" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-amberMT focus:outline-none">
+                <option value="Kitchen Staff">Kitchen Staff</option>
+                <option value="Sous Chef">Sous Chef</option>
+                <option value="River Runner">River Runner</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Email *</label>
+              <input id="su-email" type="email" required placeholder="morgan@houndcreekcateringmt.com" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-amberMT focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Password *</label>
+              <input id="su-pass" type="password" required minlength="4" placeholder="Create password" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-sm text-white focus:border-amberMT focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full min-h-[46px] rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-sm transition">
+              Create Staff Account & Sign In
+            </button>
+          </form>
+        </div>
+
+        <!-- ADMIN WORKSPACE -->
+        <div id="admin-workspace" class="hidden space-y-5">
+
+          <!-- ========== ADMIN TAB 1: PLANNER ========== -->
+          <div id="admin-tab-planner" class="space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="card rounded-2xl p-4">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Today's Events</div>
+                <div id="kpi-today" class="text-2xl font-bold font-mono text-white mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Dec 13, 2026</div>
+              </div>
+              <div class="card rounded-2xl p-4">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Prep Finished</div>
+                <div id="kpi-prep-done" class="text-2xl font-bold font-mono text-emerald-400 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Ready for Load</div>
+              </div>
+              <div onclick="switchAdminTab('payments')" class="card rounded-2xl p-4 cursor-pointer hover:border-amberMT/40 transition">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Pending Pay</div>
+                <div id="kpi-pending-pay" class="text-xl sm:text-2xl font-bold font-mono text-amberMT-light mt-1 truncate">$0</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Tap to Collect</div>
+              </div>
+              <div onclick="switchAdminTab('more'); switchMoreSub('sync');" class="card rounded-2xl p-4 cursor-pointer hover:border-tealMT/40 transition">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Website Leads</div>
+                <div id="kpi-leads" class="text-2xl font-bold font-mono text-tealMT-light mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Pending Review</div>
+              </div>
+            </div>
+
+            <!-- Planner Controls -->
+            <div class="card rounded-2xl p-4 space-y-3">
+              <div class="grid grid-cols-3 gap-1 p-1 bg-obsidian rounded-xl border border-cardBorder">
+                <button onclick="setPlannerMode('daily')" id="pmode-daily" class="min-h-[40px] rounded-lg text-xs font-bold transition">Daily</button>
+                <button onclick="setPlannerMode('weekly')" id="pmode-weekly" class="min-h-[40px] rounded-lg text-xs font-bold transition">Weekly</button>
+                <button onclick="setPlannerMode('monthly')" id="pmode-monthly" class="min-h-[40px] rounded-lg text-xs font-bold transition">Monthly</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="shiftPlannerDate(-1)" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-cardBorder flex items-center justify-center text-slate-300" aria-label="Previous">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                  </button>
+                  <button onclick="resetPlannerToday()" id="planner-date-label" class="min-h-[40px] px-3.5 rounded-xl bg-obsidian border border-cardBorder text-xs sm:text-sm font-mono font-semibold text-white whitespace-nowrap">
+                    Dec 13, 2026
+                  </button>
+                  <button onclick="shiftPlannerDate(1)" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-cardBorder flex items-center justify-center text-slate-300" aria-label="Next">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+                <button onclick="openAddEventModal()" class="min-h-[40px] px-4 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs flex items-center gap-1.5 whitespace-nowrap transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Add Event / BEO
+                </button>
+              </div>
+            </div>
+
+            <div id="planner-content" class="space-y-4"></div>
+          </div>
+
+          <!-- ========== ADMIN TAB 2: PAYMENTS & BILLING ========== -->
+          <div id="admin-tab-payments" class="hidden space-y-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="card rounded-2xl p-4">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Collected</div>
+                <div id="pay-kpi-collected" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400 mt-1">$0</div>
+              </div>
+              <div class="card rounded-2xl p-4">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Outstanding</div>
+                <div id="pay-kpi-outstanding" class="text-xl sm:text-2xl font-bold font-mono text-amberMT-light mt-1">$0</div>
+              </div>
+              <div class="card rounded-2xl p-4">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Paid Invoices</div>
+                <div id="pay-kpi-paid-cnt" class="text-2xl font-bold font-mono text-white mt-1">0</div>
+              </div>
+              <div class="card rounded-2xl p-4">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Pending Deposits</div>
+                <div id="pay-kpi-unpaid-cnt" class="text-2xl font-bold font-mono text-rose-400 mt-1">0</div>
+              </div>
+            </div>
+
+            <!-- Invoice Ledger -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-1">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">Invoice & Payment Ledger</h3>
+                <button onclick="openAddEventModal()" class="min-h-[36px] px-3 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">+ Create Quick Invoice</button>
+              </div>
+              <div id="admin-invoice-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Payment Gateway Settings -->
+            <div class="card rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Payment Gateway Settings</h3>
+                  <p class="text-xs text-slate-400">Configure live Google Pay, Stripe Payment Link, and Walmart OnePay.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">ACTIVE</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Google Pay Merchant Name</label>
+                  <input id="gw-gpay" type="text" onchange="saveGatewaySettings()" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Stripe Payment Link URL</label>
+                  <input id="gw-stripe" type="url" onchange="saveGatewaySettings()" placeholder="https://buy.stripe.com/..." class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Walmart OnePay / ACH Handle</label>
+                  <input id="gw-onepay" type="text" onchange="saveGatewaySettings()" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== ADMIN TAB 3: DISPATCH (GOOGLE MAPS) ========== -->
+          <div id="admin-tab-dispatch" class="hidden space-y-5">
+            <div class="card rounded-2xl p-4 sm:p-5 space-y-4 border-amberMT/25">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-white flex items-center gap-2">
+                    <svg class="w-4 h-4 text-amberMT" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Google Maps "Leave Kitchen By" Calculator
+                  </h2>
+                  <p class="text-xs text-slate-400 mt-0.5">Origin: Helena, MT • Calculates Load Van Time & Leave Kitchen Time.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Montana Destination Preset</label>
+                  <select id="qc-preset" onchange="applyDispatchPreset()" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none">
+                    <option value="Craig Boat Ramp, Craig, MT|45">Craig / Missouri River (45m)</option>
+                    <option value="Wolf Creek, MT|35">Wolf Creek (35m)</option>
+                    <option value="Holter Dam, Wolf Creek, MT|40">Holter Dam (40m)</option>
+                    <option value="Cascade, MT|60">Cascade (60m)</option>
+                    <option value="Bozeman, MT|95">Bozeman (1h 35m)</option>
+                    <option value="Missoula / Blackfoot River, MT|105">Missoula / Blackfoot (1h 45m)</option>
+                    <option value="Philipsburg, MT|100">Philipsburg (1h 40m)</option>
+                    <option value="Big Sky, MT|140">Big Sky (2h 20m)</option>
+                    <option value="Whitefish, MT|225">Whitefish (3h 45m)</option>
+                    <option value="custom">Custom Destination...</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Event Start Time</label>
+                  <input id="qc-time" type="time" value="17:30" oninput="runQuickCalc()" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-amberMT focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Setup Buffer (min)</label>
+                  <input id="qc-setup" type="number" min="0" max="240" value="45" oninput="runQuickCalc()" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-amberMT focus:outline-none" />
+                </div>
+              </div>
+
+              <div id="qc-custom-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="qc-custom-dest" type="text" placeholder="Enter Montana address..." oninput="runQuickCalc()" class="min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                <input id="qc-custom-mins" type="number" min="5" value="45" placeholder="Drive minutes" oninput="runQuickCalc()" class="min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-amberMT focus:outline-none" />
+              </div>
+
+              <div id="qc-output" class="p-4 rounded-xl bg-obsidian border border-amberMT/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 px-1">Departure Board (Earliest Leave Kitchen First)</h3>
+              <div id="dispatch-queue" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- ========== ADMIN TAB 4: GEMINI AI CHEF & OPS COPILOT ========== -->
+          <div id="admin-tab-gemini" class="hidden space-y-4">
+            <div class="card rounded-2xl p-4 sm:p-5 space-y-4 border-tealMT/30">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-tealMT/15 border border-tealMT/35 flex items-center justify-center text-tealMT-light shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-bold text-white">Google Gemini AI Chef & Ops Copilot</h2>
+                    <p class="text-xs text-slate-400">Connected to your live BEOs, prep schedule & Helena dispatch data.</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-tealMT/15 text-tealMT-light font-mono text-[10px] font-bold shrink-0">GEMINI 3</span>
+              </div>
+
+              <!-- Quick Action Prompt Chips -->
+              <div class="flex flex-wrap gap-2">
+                <button onclick="runGeminiPrompt('Build a rustic Western Rocky Mountain BEO menu for 60 guests using simple, hearty Montana-available ingredients (no truffle oil, no bison carpaccio, no yuca/jicama). Include appetizers, main, sides, and dessert.')" class="min-h-[38px] px-3 rounded-xl bg-obsidian hover:bg-tealMT/15 border border-cardBorder hover:border-tealMT/40 text-xs font-semibold text-tealMT-light transition">
+                  ✦ Build Rustic Montana BEO Menu
+                </button>
+                <button onclick="runGeminiPrompt('Generate Today\'s Prep & Load Timeline based on my live events and Google Maps Leave Kitchen By times. Tell me what to prep first and when to load the vans.')" class="min-h-[38px] px-3 rounded-xl bg-obsidian hover:bg-amberMT/15 border border-cardBorder hover:border-amberMT/40 text-xs font-semibold text-amberMT-light transition">
+                  ✦ Generate Today's Prep & Load Timeline
+                </button>
+                <button onclick="runGeminiPrompt('Draft a friendly, professional payment reminder email for a Hound Creek Catering LLC client with an outstanding 50% deposit, mentioning they can pay via Google Pay, Stripe Card, or OnePay in our Client Portal.')" class="min-h-[38px] px-3 rounded-xl bg-obsidian hover:bg-white/10 border border-cardBorder text-xs font-semibold text-slate-200 transition">
+                  ✦ Draft Payment Reminder Email
+                </button>
+                <button onclick="runGeminiPrompt('Calculate food quantities and a Helena grocery/purveyor shopping list for today\'s scheduled events and river drops.')" class="min-h-[38px] px-3 rounded-xl bg-obsidian hover:bg-white/10 border border-cardBorder text-xs font-semibold text-slate-200 transition">
+                  ✦ Calculate Food Quantities & Shopping List
+                </button>
+              </div>
+
+              <!-- Chat History -->
+              <div id="gemini-chat-box" class="bg-obsidian border border-cardBorder rounded-2xl p-4 min-h-[260px] max-h-[420px] overflow-y-auto space-y-3">
+                <div class="p-3.5 rounded-xl bg-cardBg border border-tealMT/20 text-xs text-slate-300 leading-relaxed">
+                  <strong class="text-tealMT-light">Gemini Copilot Ready:</strong> Tap any quick action above or ask me to build a Montana menu, calculate prep timelines from your live schedule, or draft client emails.
+                </div>
+              </div>
+
+              <!-- Custom Input -->
+              <form onsubmit="handleGeminiFormSubmit(event)" class="flex gap-2">
+                <input id="gemini-input" type="text" required placeholder="Ask Gemini about menus, BEOs, pricing, or prep..." class="flex-1 min-h-[46px] bg-obsidian border border-cardBorder rounded-xl px-4 text-sm text-white focus:border-tealMT focus:outline-none" />
+                <button id="gemini-send-btn" type="submit" class="min-h-[46px] px-5 rounded-xl bg-tealMT hover:bg-tealMT-light text-obsidian font-bold text-sm transition shrink-0">
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ========== ADMIN TAB 5: MORE (TEAM | WEBSITE SYNC | BEO MANAGER) ========== -->
+          <div id="admin-tab-more" class="hidden space-y-5">
+            <div class="card rounded-2xl p-1.5 grid grid-cols-3 gap-1.5">
+              <button onclick="switchMoreSub('team')" id="msub-team" class="min-h-[42px] rounded-xl text-xs font-bold transition">Team Manager</button>
+              <button onclick="switchMoreSub('sync')" id="msub-sync" class="min-h-[42px] rounded-xl text-xs font-bold transition">Website Sync</button>
+              <button onclick="switchMoreSub('beos')" id="msub-beos" class="min-h-[42px] rounded-xl text-xs font-bold transition">BEO Manager</button>
+            </div>
+
+            <!-- SUB 1: TEAM MANAGER -->
+            <div id="more-sub-team" class="space-y-4">
+              <div id="team-current-user" class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-amberMT/30"></div>
+
+              <div id="team-add-card" class="card rounded-2xl p-4 sm:p-5 space-y-4">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Add Staff Account</h3>
+                  <p class="text-xs text-slate-400">Create a staff login. If an employee quits, click Delete Account & Revoke Access below.</p>
+                </div>
+                <form onsubmit="handleAdminAddStaff(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                  <input id="ts-name" type="text" required placeholder="Full Name" class="min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                  <select id="ts-role" class="min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none">
+                    <option value="Kitchen Staff">Kitchen Staff</option>
+                    <option value="Sous Chef">Sous Chef</option>
+                    <option value="River Runner">River Runner</option>
+                    <option value="Admin">Admin</option>
+                  </select>
+                  <input id="ts-email" type="email" required placeholder="Email" class="min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                  <input id="ts-pass" type="password" required minlength="4" placeholder="Password" class="min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs text-white focus:border-amberMT focus:outline-none" />
+                  <button type="submit" class="min-h-[42px] rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">+ Add Staff</button>
+                </form>
+              </div>
+
+              <div id="team-roster-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- SUB 2: WEBSITE SYNC -->
+            <div id="more-sub-sync" class="hidden space-y-4">
+              <div class="card rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      <h3 class="text-base font-bold text-white">Website Sync Hub</h3>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-0.5">Live bridge for <span class="font-mono text-slate-200">www.houndcreekcateringmt.com</span></p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="simulateWebsiteLead()" class="min-h-[40px] px-3.5 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">+ Simulate Website Submission</button>
+                    <button onclick="openWebhookModal()" class="min-h-[40px] px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-cardBorder text-xs font-semibold text-white">Get Website Snippet</button>
+                  </div>
+                </div>
+                <div id="sync-leads-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+              </div>
+            </div>
+
+            <!-- SUB 3: BEO MANAGER -->
+            <div id="more-sub-beos" class="hidden space-y-4">
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="beo-search" type="text" oninput="renderBeoManager()" placeholder="Search BEOs by client, code, or city..." class="flex-1 min-h-[42px] bg-cardBg border border-cardBorder rounded-xl px-4 text-xs text-white focus:border-amberMT focus:outline-none" />
+                <button onclick="openAddEventModal()" class="min-h-[42px] px-4 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">+ New BEO</button>
+              </div>
+              <div id="admin-beo-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAV: CLIENT SIDE (3 TABS) ==================== -->
+  <nav id="client-mobile-nav" class="no-print hidden lg:hidden fixed bottom-0 inset-x-0 z-40 glass-bar border-t px-2 py-2 grid grid-cols-3 gap-1">
+    <button onclick="switchClientTab('beo')" id="ctab-m-beo" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      <span>My BEO</span>
+    </button>
+    <button onclick="switchClientTab('pay')" id="ctab-m-pay" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <span>Pay Portal</span>
+    </button>
+    <button onclick="switchClientTab('guides')" id="ctab-m-guides" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.5-2 5 2 7.5 0s5 2 7.5 0 3-1 3-1M3 19c2.5-2 5 2 7.5 0s5 2 7.5 0 3-1 3-1M5 10l7-6 7 6"/></svg>
+      <span>River Guides</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MOBILE BOTTOM NAV: ADMIN SIDE (5 TABS) ==================== -->
+  <nav id="admin-mobile-nav" class="no-print hidden lg:hidden fixed bottom-0 inset-x-0 z-40 glass-bar border-t px-1.5 py-2 grid grid-cols-5 gap-1">
+    <button onclick="switchAdminTab('planner')" id="mtab-planner" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Planner</span>
+    </button>
+    <button onclick="switchAdminTab('payments')" id="mtab-payments" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <span>Payments</span>
+    </button>
+    <button onclick="switchAdminTab('dispatch')" id="mtab-dispatch" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Dispatch</span>
+    </button>
+    <button onclick="switchAdminTab('gemini')" id="mtab-gemini" class="min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+      <span>Gemini</span>
+    </button>
+    <button onclick="switchAdminTab('more')" id="mtab-more" class="relative min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>More</span>
+      <span id="mtab-lead-dot" class="hidden absolute top-1.5 right-3 w-2 h-2 rounded-full bg-amberMT"></span>
+    </button>
+  </nav>
+
+  <!-- ==================== SLIDE-OVER: NOTIFICATION CENTER ==================== -->
+  <div id="notif-drawer" class="no-print hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-cardBg border-l border-cardBorder h-full p-5 flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-cardBorder">
+        <div>
+          <h3 class="text-base font-bold text-white">Notification Center</h3>
+          <p class="text-[11px] font-mono text-slate-400">Live Prep, Payments & Leads</p>
+        </div>
+        <button onclick="toggleNotificationsDrawer()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="py-3 flex items-center justify-between border-b border-cardBorder">
+        <button onclick="markAllNotifsRead()" class="text-xs font-semibold text-amberMT-light hover:underline">Mark All Read</button>
+        <span class="text-[10px] font-mono text-emerald-400">● REAL-TIME</span>
+      </div>
+      <div id="notif-list" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GOOGLE PAY PAYMENT SHEET ==================== -->
+  <div id="gpay-sheet-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#161922] border border-white/15 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg font-extrabold tracking-tight text-white">G <span class="font-semibold text-slate-300">Pay</span></span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px]">ENCRYPTED</span>
+        </div>
+        <button onclick="closeGPaySheet()" class="w-9 h-9 rounded-full bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-obsidian border border-cardBorder space-y-2 text-xs">
+        <div class="flex justify-between text-slate-400"><span>Merchant</span><span id="gpay-merchant" class="text-white font-semibold">Hound Creek Catering LLC</span></div>
+        <div class="flex justify-between text-slate-400"><span>Invoice</span><span id="gpay-invoice-label" class="font-mono text-amberMT-light">HC-2026</span></div>
+        <div class="flex justify-between items-center pt-2 border-t border-cardBorder">
+          <span class="text-slate-300 font-semibold">Total to Pay</span>
+          <span id="gpay-amount-label" class="text-xl font-bold font-mono text-white">$0.00</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-[11px] font-mono uppercase text-slate-400">Saved Payment Method</label>
+        <select id="gpay-card-select" class="w-full min-h-[44px] bg-obsidian border border-cardBorder rounded-xl px-3.5 text-xs text-white focus:border-amberMT focus:outline-none">
+          <option value="Visa •••• 4242">Visa Infinite •••• 4242 (Default)</option>
+          <option value="Mastercard •••• 8891">Mastercard Business •••• 8891</option>
+          <option value="Amex •••• 1004">American Express •••• 1004</option>
+        </select>
+      </div>
+
+      <button onclick="confirmGPayPayment()" class="w-full min-h-[50px] rounded-xl bg-white hover:bg-slate-200 text-black font-bold text-sm flex items-center justify-center gap-2 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Pay Now with Google Pay
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DIGITAL RECEIPT ==================== -->
+  <div id="receipt-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="print-area card rounded-2xl w-full max-w-md p-6 space-y-5 shadow-2xl border-emerald-500/35">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white">Payment Confirmed</h3>
+        <p class="text-xs font-mono text-slate-400">Hound Creek Catering LLC • Helena, MT</p>
+      </div>
+      <div id="receipt-details" class="p-4 rounded-xl bg-obsidian border border-cardBorder space-y-2 text-xs font-mono"></div>
+      <div class="no-print flex gap-2">
+        <button onclick="window.print()" class="flex-1 min-h-[44px] rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">Print / Save PDF</button>
+        <button onclick="closeReceiptModal()" class="flex-1 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RECORD MANUAL PAYMENT ==================== -->
+  <div id="manual-pay-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Record Manual Payment</h3>
+        <button onclick="closeManualPayModal()" class="w-8 h-8 rounded-lg bg-white/5 text-slate-400">✕</button>
+      </div>
+      <p id="mp-label" class="text-xs font-mono text-amberMT-light"></p>
+      <form onsubmit="submitManualPayment(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Amount ($)</label>
+          <input id="mp-amount" type="number" step="0.01" min="1" required class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm font-mono text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Method</label>
+          <select id="mp-method" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm text-white">
+            <option value="Cash">Cash</option>
+            <option value="Check">Check</option>
+            <option value="Stripe Card">Stripe Card</option>
+            <option value="Walmart OnePay">Walmart OnePay</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs">Record Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD EVENT / BEO ==================== -->
+  <div id="event-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="card rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-cardBorder">
+        <div>
+          <h3 class="text-base font-bold text-white">Add Event / BEO & Invoice</h3>
+          <p class="text-xs font-mono text-slate-400">Auto-calculates Helena Travel Fee & Google Maps Leave Time</p>
+        </div>
+        <button onclick="closeAddEventModal()" class="w-9 h-9 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <form onsubmit="handleAddEvent(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Event / Client Name *</label>
+            <input id="em-title" type="text" required placeholder="e.g. Bridger Ranch Reception" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm text-white focus:border-amberMT focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Type *</label>
+            <select id="em-type" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm text-white focus:border-amberMT focus:outline-none">
+              <option value="Catering / BEO">Catering / BEO</option>
+              <option value="River Drop">River Drop</option>
+              <option value="Private Chef">Private Chef</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Date *</label>
+            <input id="em-date" type="date" required class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm font-mono text-white focus:border-amberMT focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Event Start Time *</label>
+            <input id="em-time" type="time" value="17:30" oninput="previewEventModalCalc()" required class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm font-mono text-white focus:border-amberMT focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Venue / Montana Destination *</label>
+            <input id="em-loc" required placeholder="e.g. Bozeman, MT or Craig Boat Ramp, Craig, MT" oninput="previewEventModalCalc()" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm text-white focus:border-amberMT focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Guests</label>
+            <input id="em-guests" type="number" min="2" value="50" required class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm font-mono text-white focus:border-amberMT focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Rate / Guest ($)</label>
+            <input id="em-rate" type="number" min="15" value="75" required class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm font-mono text-white focus:border-amberMT focus:outline-none" />
+          </div>
+        </div>
+        <div id="em-calc-preview" class="p-3.5 rounded-xl bg-obsidian border border-amberMT/35 text-xs font-mono text-amberMT-light">
+          Enter destination to calculate Leave Kitchen Time & Travel Fee...
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddEventModal()" class="min-h-[42px] px-4 rounded-xl bg-white/5 text-xs font-semibold text-slate-300">Cancel</button>
+          <button type="submit" class="min-h-[42px] px-5 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">Save BEO & Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM ACCOUNT DELETION ==================== -->
+  <div id="delete-staff-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-2xl w-full max-w-sm p-5 space-y-4 border-rose-500/40">
+      <h3 class="text-base font-bold text-white">Delete Account & Revoke Access?</h3>
+      <p id="delete-staff-msg" class="text-xs text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeDeleteStaffModal()" class="min-h-[42px] px-4 rounded-xl bg-white/5 text-xs font-semibold text-slate-300">Cancel</button>
+        <button onclick="confirmDeleteStaff()" class="min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">Delete & Revoke</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: WEBSITE SNIPPET ==================== -->
+  <div id="webhook-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-2xl w-full max-w-xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Connect www.houndcreekcateringmt.com</h3>
+          <p class="text-xs text-slate-400">Paste into your website booking form to push leads directly into this app.</p>
+        </div>
+        <button onclick="closeWebhookModal()" class="w-9 h-9 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="relative">
+        <pre id="webhook-code" class="bg-obsidian border border-cardBorder rounded-xl p-4 text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+        <button onclick="copyTextToClipboard(document.getElementById('webhook-code').textContent, 'Website snippet copied!')" class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-amberMT text-obsidian font-bold text-[11px]">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING TOP TOAST BANNER ==================== -->
+  <div id="toast-container" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC (FIREBASE + GEMINI + MAPS + PAY) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== CONSTANTS & MONTANA ROUTES ====================
+    const ANCHOR_TODAY = '2026-12-13';
+    const PREP_STATES = ['Not Prepped Yet', 'Prepping', 'Prep Finished'];
+
+    const MT_ROUTES = [
+      { key: 'helena valley', miles: 10, mins: 16 },
+      { key: 'helena', miles: 5, mins: 10 },
+      { key: 'wolf creek', miles: 33, mins: 35 },
+      { key: 'holter', miles: 39, mins: 40 },
+      { key: 'craig', miles: 37, mins: 45 },
+      { key: 'cascade', miles: 56, mins: 60 },
+      { key: 'bozeman', miles: 98, mins: 95 },
+      { key: 'gallatin', miles: 98, mins: 95 },
+      { key: 'philipsburg', miles: 88, mins: 100 },
+      { key: 'missoula', miles: 114, mins: 105 },
+      { key: 'blackfoot', miles: 114, mins: 105 },
+      { key: 'big sky', miles: 138, mins: 140 },
+      { key: 'whitefish', miles: 215, mins: 225 },
+    ];
+
+    // ==================== DEFAULT SEED DATA ====================
+    function getDefaultData() {
+      return {
+        settings: {
+          kitchenAddress: 'Helena, MT',
+          gpayMerchant: 'Hound Creek Catering LLC',
+          stripeLink: 'https://buy.stripe.com/houndcreekcateringmt',
+          onePayHandle: '@HoundCreekCateringMT',
+        },
+        revokedEmails: [],
+        team: [
+          { id: 'u-owner', name: 'Tracy Hanson', role: 'Admin', email: 'tracy@houndcreekcateringmt.com', pass: 'owner123', isOwner: true, joined: 'Jan 2024' },
+          { id: 'u-2', name: 'Roux Constantiono', role: 'Sous Chef', email: 'roux@houndcreekcateringmt.com', pass: 'chef123', isOwner: false, joined: 'Mar 2024' },
+          { id: 'u-3', name: 'Jesse Miller', role: 'Kitchen Staff', email: 'jesse@houndcreekcateringmt.com', pass: 'chef123', isOwner: false, joined: 'Jun 2025' },
+          { id: 'u-4', name: 'Cole Bennett', role: 'River Runner', email: 'cole@houndcreekcateringmt.com', pass: 'river123', isOwner: false, joined: 'Sep 2025' },
+        ],
+        events: [
+          {
+            id: 'ev-river1',
+            code: 'HC-RIVER1',
+            type: 'River Drop',
+            title: 'Missouri River Full-Day Float Box',
+            clientName: 'Big Sky Anglers',
+            date: '2026-12-13',
+            startTime: '07:30',
+            location: 'Craig Boat Ramp, Craig, MT',
+            miles: 37,
+            driveMins: 45,
+            setupMins: 15,
+            guests: 8,
+            rate: 65,
+            opsFee: 45,
+            amountPaid: 280,
+            prepStatus: 'Prepping',
+            approvedAt: 'Dec 12, 2026 • 8:15 AM',
+            menu: ['Hot Chorizo & Potato Breakfast Burritos', 'Smoked Turkey & Cheddar Sandwiches', 'Huckleberry Trail Mix', 'Thermos Dark Roast Coffee'],
+            runOfShow: [
+              { time: '06:30', task: 'Leave Helena Kitchen' },
+              { time: '07:15', task: 'Arrive Craig Boat Ramp & Stage Coolers' },
+              { time: '07:30', task: 'Guide Hand-Off & Boat Launch' },
+            ],
+            notes: '2 labeled boat coolers, 1 gluten-free wrap.',
+          },
+          {
+            id: 'ev-2026',
+            code: 'HC-2026',
+            type: 'Catering / BEO',
+            title: 'Brianna & Drew — Whitefish Ranch Reception',
+            clientName: 'Brianna & Drew',
+            date: '2026-12-13',
+            startTime: '17:30',
+            location: 'Whitefish, MT',
+            miles: 215,
+            driveMins: 225,
+            setupMins: 60,
+            guests: 65,
+            rate: 85,
+            opsFee: 350,
+            amountPaid: 3000,
+            prepStatus: 'Prep Finished',
+            approvedAt: 'Dec 11, 2026 • 4:20 PM',
+            menu: ['Huckleberry BBQ Meatballs', 'Shaved Pear & Candied Walnut Salad', 'Slow-Roasted Montana Prime Rib', 'Garlic Hasselback Potatoes', 'Roasted Root Vegetables', 'Warm Huckleberry Cobbler'],
+            runOfShow: [
+              { time: '12:45', task: 'Leave Helena Kitchen' },
+              { time: '16:30', task: 'Ranch Load-In & Carving Station Setup' },
+              { time: '17:30', task: 'Cocktail Hour & Appetizers' },
+              { time: '18:30', task: 'Prime Rib Dinner Service' },
+            ],
+            notes: 'Full-service carving station & dessert table.',
+          },
+          {
+            id: 'ev-2027',
+            code: 'HC-2027',
+            type: 'Catering / BEO',
+            title: 'Gallatin Valley Corporate Dinner',
+            clientName: 'Gallatin Timber & Land Co.',
+            date: '2026-12-15',
+            startTime: '18:00',
+            location: 'Bozeman, MT',
+            miles: 98,
+            driveMins: 95,
+            setupMins: 45,
+            guests: 45,
+            rate: 78,
+            opsFee: 250,
+            amountPaid: 0,
+            prepStatus: 'Not Prepped Yet',
+            approvedAt: null,
+            menu: ['Smoked Trout Dip & Artisan Crackers', 'Cast-Iron Montana Ribeye', 'Charred Asparagus', 'Dutch Oven Skillet Potatoes', 'Chokecherry Crisp'],
+            runOfShow: [
+              { time: '15:40', task: 'Leave Helena Kitchen' },
+              { time: '17:15', task: 'Bozeman Venue Setup' },
+              { time: '18:00', task: 'Corporate Dinner Service' },
+            ],
+            notes: 'Client needs 50% deposit paid via Payment Portal.',
+          },
+        ],
+        payments: [
+          {
+            id: 'TXN-88412',
+            beoCode: 'HC-2026',
+            clientName: 'Brianna & Drew',
+            amount: 3000,
+            method: 'Google Pay (Visa •••• 4242)',
+            date: 'Dec 11, 2026 • 4:25 PM',
+          },
+          {
+            id: 'TXN-88490',
+            beoCode: 'HC-RIVER1',
+            clientName: 'Big Sky Anglers',
+            amount: 280,
+            method: 'Stripe Card',
+            date: 'Dec 12, 2026 • 9:10 AM',
+          },
+        ],
+        leads: [
+          {
+            id: 'lead-1',
+            clientName: 'Cascade River Cabin Trip',
+            type: 'River Drop',
+            date: '2026-12-19',
+            startTime: '08:00',
+            location: 'Cascade, MT',
+            guests: 12,
+            notes: 'Website inquiry: 2 days of dawn breakfast burritos & boat cooler lunches.',
+            receivedAt: 'Today • 3:45 PM',
+          },
+          {
+            id: 'lead-2',
+            clientName: 'Philipsburg Ranch Wedding',
+            type: 'Catering / BEO',
+            date: '2026-12-27',
+            startTime: '17:00',
+            location: 'Philipsburg, MT',
+            guests: 90,
+            notes: 'Website inquiry: Montana Prime Rib banquet + Huckleberry Cobbler.',
+            receivedAt: 'Today • 5:10 PM',
+          },
+        ],
+        notifications: [
+          { id: 'n-1', status: 'Prepping', title: 'Missouri River Full-Day Float Box', actor: 'Roux Constantiono', time: '5:30 AM', read: false },
+          { id: 'n-2', status: 'Payment Received', title: '$3,000.00 — HC-2026 (Google Pay)', actor: 'Brianna & Drew', time: 'Dec 11', read: true },
+        ],
+      };
+    }
+
+    // ==================== RUNTIME UI + SYNCED DATA STATE ====================
+    let data = getDefaultData();
+    let ui = {
+      side: 'admin',
+      clientTab: 'beo',
+      guideSubTab: 'plans',
+      activeClientCode: null,
+      paySelectedCode: 'HC-2027',
+      payGratuityPct: 15,
+      payCustomGratuity: 0,
+      payMode: 'deposit', // 'deposit' | 'full' | 'custom'
+      payCustomAmount: 500,
+      authMode: 'signin',
+      currentUser: null,
+      adminTab: 'planner',
+      moreSub: 'team',
+      plannerMode: 'daily',
+      selectedDate: ANCHOR_TODAY,
+      monthCursor: { year: 2026, month: 11 },
+      pendingDeleteStaffId: null,
+      manualPayEventId: null,
+    };
+
+    // ==================== FIREBASE REAL-TIME CLOUD SYNC ====================
+    let db = null;
+    let fbUser = null;
+    let stateDocRef = null;
+    let isRemoteUpdating = false;
+
+    async function initFirebase() {
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'hound-creek-catering';
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+        document.getElementById('cloud-sync-label').textContent = 'CLOUD READY';
+        return;
+      }
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth BEFORE queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          fbUser = cred.user;
+        }
+
+        if (!fbUser) return;
+
+        // RULE 1: Strict public path
+        stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'appState', 'main');
+
+        onSnapshot(stateDocRef, (snap) => {
+          if (snap.exists() && snap.data().payload) {
+            isRemoteUpdating = true;
+            try {
+              const parsed = JSON.parse(snap.data().payload);
+              data = { ...getDefaultData(), ...parsed };
+              // Enforce instant revocation if current user was deleted remotely
+              if (ui.currentUser && !data.team.some(u => u.id === ui.currentUser.id)) {
+                signOut(true);
+              }
+              renderAll();
+            } catch (e) {
+              console.error('Snapshot parse error', e);
+            }
+            isRemoteUpdating = false;
+          } else {
+            persistToCloud();
+          }
+        }, (err) => {
+          console.error('Firestore listener error:', err);
+          document.getElementById('cloud-sync-label').textContent = 'LOCAL MODE';
+        });
+
+        document.getElementById('cloud-sync-label').textContent = 'FIREBASE LIVE';
+      } catch (err) {
+        console.error('Firebase init fallback:', err);
+        document.getElementById('cloud-sync-label').textContent = 'CLOUD READY';
+      }
+    }
+
+    async function persistToCloud() {
+      if (!fbUser || !stateDocRef || isRemoteUpdating) return;
+      try {
+        await setDoc(stateDocRef, {
+          payload: JSON.stringify(data),
+          updatedAt: Date.now(),
+        });
+      } catch (e) {
+        console.error('Firestore write error:', e);
+      }
+    }
+
+    // ==================== HELPER CALCULATIONS ====================
+    function lookupMontanaRoute(destination) {
+      const lower = (destination || '').toLowerCase();
+      for (const r of MT_ROUTES) {
+        if (lower.includes(r.key)) return { miles: r.miles, mins: r.mins };
+      }
+      return { miles: 25, mins: 30 };
+    }
+
+    function calcTravelFee(miles) {
+      const m = Math.max(0, Math.min(300, Number(miles) || 0));
+      return m <= 30 ? 0 : (m - 30) * 1.5;
+    }
+
+    function calcEventTotals(ev) {
+      const foodSubtotal = (Number(ev.guests) || 0) * (Number(ev.rate) || 0);
+      const travelFee = calcTravelFee(ev.miles);
+      const opsFee = Number(ev.opsFee) || 0;
+      const baseTotal = foodSubtotal + travelFee + opsFee;
+      const paid = Number(ev.amountPaid) || 0;
+      const remaining = Math.max(0, baseTotal - paid);
+      const paymentStatus = remaining <= 0.01 ? 'Paid in Full' : paid > 0 ? 'Deposit Paid' : 'Unpaid';
+      return { foodSubtotal, travelFee, opsFee, baseTotal, paid, remaining, paymentStatus };
+    }
+
+    function timeToMins(t24) {
+      const [h, m] = (t24 || '12:00').split(':').map(Number);
+      return (h * 60) + m;
+    }
+
+    function minsToTime12(totalMins) {
+      let m = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(m / 60);
+      const min = m % 60;
+      const ap = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 || 12;
+      return `${h12}:${String(min).padStart(2, '0')} ${ap}`;
+    }
+
+    function fmtTime12(t24) { return minsToTime12(timeToMins(t24)); }
+
+    function calcLeaveKitchen(startTime, driveMins, setupMins) {
+      const startM = timeToMins(startTime);
+      const leaveM = startM - (Number(driveMins) || 0) - (Number(setupMins) || 0);
+      const loadM = leaveM - 30;
+      return { leaveMins: leaveM, leaveFormatted: minsToTime12(leaveM), loadFormatted: minsToTime12(loadM) };
+    }
+
+    function buildGoogleMapsUrl(destination) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(data.settings.kitchenAddress || 'Helena, MT')}&destination=${encodeURIComponent(destination || 'Helena, MT')}&travelmode=driving`;
+    }
+
+    function fmtMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function parseISO(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+    function toISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function addDaysISO(iso, delta) { const d = parseISO(iso); d.setDate(d.getDate() + delta); return toISO(d); }
+
+    function getPrepBadgeClasses(status) {
+      if (status === 'Prep Finished' || status === 'Payment Received') return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35';
+      if (status === 'Prepping') return 'bg-amberMT/15 text-amberMT-light border-amberMT/40';
+      return 'bg-rose-500/15 text-rose-400 border-rose-500/35';
+    }
+
+    function getPayBadgeClasses(status) {
+      if (status === 'Paid in Full') return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35';
+      if (status === 'Deposit Paid') return 'bg-amberMT/15 text-amberMT-light border-amberMT/35';
+      return 'bg-rose-500/15 text-rose-400 border-rose-500/35';
+    }
+
+    // ==================== TOAST, CLIPBOARD & NOTIFICATIONS ====================
+    function showToast(message, tone = 'amber') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const tones = {
+        amber: 'border-amberMT/50 text-amberMT-light',
+        teal: 'border-tealMT/50 text-tealMT-light',
+        emerald: 'border-emerald-500/50 text-emerald-400',
+        rose: 'border-rose-500/50 text-rose-400',
+      };
+      el.className = `pointer-events-auto bg-cardBg border px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 ${tones[tone] || tones.amber}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-current shrink-0"></span><span class="leading-snug">${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3600);
+    }
+
+    function copyTextToClipboard(text, msg = 'Copied to clipboard!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(msg, 'emerald');
+    }
+
+    function pushNotification(status, title, actor) {
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      data.notifications.unshift({ id: 'n-' + Date.now(), status, title, actor, time: timeStr, read: false });
+      const tone = (status === 'Prep Finished' || status === 'Payment Received') ? 'emerald' : status === 'Prepping' ? 'amber' : status === 'Not Prepped Yet' ? 'rose' : 'teal';
+      showToast(`${status.toUpperCase()}: ${title}`, tone);
+      renderNotificationBell();
+      persistToCloud();
+    }
+
+    function renderNotificationBell() {
+      const bell = document.getElementById('header-bell-btn');
+      const badge = document.getElementById('bell-badge');
+      const showBell = ui.side === 'admin' && !!ui.currentUser;
+      bell.classList.toggle('hidden', !showBell);
+      const unread = data.notifications.filter(n => !n.read).length;
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+    }
+
+    function toggleNotificationsDrawer() {
+      const drawer = document.getElementById('notif-drawer');
+      const open = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !open);
+      if (open) renderNotificationsList();
+    }
+
+    function renderNotificationsList() {
+      const list = document.getElementById('notif-list');
+      list.innerHTML = data.notifications.length === 0
+        ? `<p class="text-xs text-slate-500 text-center py-8">No notifications yet.</p>`
+        : data.notifications.map(n => `
+          <div class="p-3.5 rounded-xl border ${n.read ? 'bg-obsidian border-cardBorder' : 'bg-slate-800/70 border-amberMT/35'} space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${getPrepBadgeClasses(n.status)}">${n.status}</span>
+              <span class="text-[10px] font-mono text-slate-500">${n.time}</span>
+            </div>
+            <div class="text-xs font-bold text-white">${n.title}</div>
+            <div class="text-[11px] text-slate-400">By ${n.actor}</div>
+          </div>`).join('');
+    }
+
+    function markAllNotifsRead() {
+      data.notifications.forEach(n => n.read = true);
+      renderNotificationBell();
+      renderNotificationsList();
+      persistToCloud();
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchSide(side) {
+      ui.side = side;
+      document.getElementById('view-client-side').classList.toggle('hidden', side !== 'client');
+      document.getElementById('view-admin-side').classList.toggle('hidden', side !== 'admin');
+
+      ['client', 'admin'].forEach(s => {
+        const btn = document.getElementById(`side-btn-${s}`);
+        btn.className = s === side
+          ? 'min-h-[38px] px-3 rounded-lg text-xs sm:text-sm font-bold text-center bg-amberMT text-obsidian transition'
+          : 'min-h-[38px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-center text-slate-400 hover:text-white transition';
+      });
+
+      syncChrome();
+      renderAll();
+    }
+
+    function syncChrome() {
+      const isClient = ui.side === 'client';
+      const isAuthedAdmin = ui.side === 'admin' && !!ui.currentUser;
+
+      document.getElementById('client-mobile-nav').classList.toggle('hidden', !isClient);
+      document.getElementById('admin-mobile-nav').classList.toggle('hidden', !isAuthedAdmin);
+
+      const sidebar = document.getElementById('admin-desktop-sidebar');
+      sidebar.className = isAuthedAdmin
+        ? 'no-print hidden lg:flex w-64 shrink-0 border-r border-cardBorder p-5 flex-col gap-1.5'
+        : 'no-print hidden';
+
+      document.getElementById('admin-auth-gate').classList.toggle('hidden', isAuthedAdmin);
+      document.getElementById('admin-workspace').classList.toggle('hidden', !isAuthedAdmin);
+      renderNotificationBell();
+    }
+
+    function switchClientTab(tab) {
+      ui.clientTab = tab;
+      ['beo', 'pay', 'guides'].forEach(t => {
+        document.getElementById(`client-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const dBtn = document.getElementById(`ctab-d-${t}`);
+        const mBtn = document.getElementById(`ctab-m-${t}`);
+        const activeColor = t === 'guides' ? 'bg-tealMT text-obsidian' : 'bg-amberMT text-obsidian';
+        if (dBtn) dBtn.className = t === tab ? `min-h-[42px] rounded-xl text-sm font-bold transition ${activeColor}` : 'min-h-[42px] rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition';
+        if (mBtn) mBtn.className = t === tab ? `min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-bold ${t === 'guides' ? 'text-tealMT-light bg-tealMT/10' : 'text-amberMT-light bg-amberMT/10'}` : 'min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold text-slate-400';
+      });
+      renderClientSide();
+    }
+
+    function switchAdminTab(tab) {
+      ui.adminTab = tab;
+      ['planner', 'payments', 'dispatch', 'gemini', 'more'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const dBtn = document.getElementById(`dtab-${t}`);
+        const mBtn = document.getElementById(`mtab-${t}`);
+        if (dBtn) {
+          dBtn.className = t === tab
+            ? 'w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-bold bg-amberMT/15 text-amberMT-light border border-amberMT/35 transition'
+            : 'w-full min-h-[44px] flex items-center justify-between px-3.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition';
+        }
+        if (mBtn) {
+          mBtn.className = t === tab
+            ? 'relative min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold text-amberMT-light bg-amberMT/10 transition'
+            : 'relative min-h-[50px] flex flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold text-slate-400 transition';
+        }
+      });
+      renderAll();
+    }
+
+    function switchMoreSub(sub) {
+      ui.moreSub = sub;
+      ['team', 'sync', 'beos'].forEach(s => {
+        document.getElementById(`more-sub-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`msub-${s}`);
+        btn.className = s === sub ? 'min-h-[42px] rounded-xl text-xs font-bold bg-amberMT text-obsidian transition' : 'min-h-[42px] rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+      renderMoreTab();
+    }
+
+    // ==================== AUTH & ACCOUNT DELETION ====================
+    function switchAuthMode(mode) {
+      ui.authMode = mode;
+      document.getElementById('form-signin').classList.toggle('hidden', mode !== 'signin');
+      document.getElementById('form-signup').classList.toggle('hidden', mode !== 'signup');
+      ['signin', 'signup'].forEach(m => {
+        const btn = document.getElementById(`auth-tab-${m}`);
+        btn.className = m === mode ? 'min-h-[40px] rounded-lg text-xs font-bold bg-amberMT text-obsidian transition' : 'min-h-[40px] rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+    }
+
+    function ownerQuickLogin() {
+      const owner = data.team.find(u => u.isOwner) || data.team[0];
+      ui.currentUser = owner;
+      document.getElementById('auth-revoked-banner').classList.add('hidden');
+      showToast(`Signed in as ${owner.name} (${owner.role})`, 'amber');
+      syncChrome();
+      renderAll();
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('si-email').value.trim().toLowerCase();
+      const pass = document.getElementById('si-pass').value;
+      if (data.revokedEmails.includes(email)) {
+        document.getElementById('auth-revoked-banner').classList.remove('hidden');
+        showToast('Access Revoked — Account Deleted', 'rose');
+        return;
+      }
+      const user = data.team.find(u => u.email.toLowerCase() === email && u.pass === pass);
+      if (!user) {
+        showToast('Invalid credentials or account deleted.', 'rose');
+        return;
+      }
+      ui.currentUser = user;
+      document.getElementById('auth-revoked-banner').classList.add('hidden');
+      showToast(`Welcome back, ${user.name}!`, 'emerald');
+      syncChrome();
+      renderAll();
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('su-name').value.trim();
+      const role = document.getElementById('su-role').value;
+      const email = document.getElementById('su-email').value.trim().toLowerCase();
+      const pass = document.getElementById('su-pass').value;
+      if (data.team.some(u => u.email.toLowerCase() === email)) {
+        showToast('Email already exists.', 'rose');
+        return;
+      }
+      const newUser = { id: 'u-' + Date.now(), name, role, email, pass, isOwner: false, joined: 'Dec 13, 2026' };
+      data.team.push(newUser);
+      data.revokedEmails = data.revokedEmails.filter(em => em !== email);
+      ui.currentUser = newUser;
+      e.target.reset();
+      persistToCloud();
+      showToast(`Staff account created for ${name}`, 'emerald');
+      syncChrome();
+      renderAll();
+    }
+
+    function signOut(revoked = false) {
+      ui.currentUser = null;
+      document.getElementById('auth-revoked-banner').classList.toggle('hidden', !revoked);
+      syncChrome();
+      showToast(revoked ? 'Access Revoked — Account Deleted' : 'Signed out', revoked ? 'rose' : 'amber');
+    }
+
+    function handleAdminAddStaff(e) {
+      e.preventDefault();
+      const name = document.getElementById('ts-name').value.trim();
+      const role = document.getElementById('ts-role').value;
+      const email = document.getElementById('ts-email').value.trim().toLowerCase();
+      const pass = document.getElementById('ts-pass').value;
+      if (data.team.some(u => u.email.toLowerCase() === email)) return showToast('Email already in roster.', 'rose');
+      data.team.push({ id: 'u-' + Date.now(), name, role, email, pass, isOwner: false, joined: 'Dec 13, 2026' });
+      data.revokedEmails = data.revokedEmails.filter(em => em !== email);
+      e.target.reset();
+      persistToCloud();
+      showToast(`Added ${name} (${role})`, 'emerald');
+      renderMoreTab();
+    }
+
+    function openDeleteStaffModal(id) {
+      const target = data.team.find(u => u.id === id);
+      if (!target || target.isOwner) return;
+      ui.pendingDeleteStaffId = id;
+      document.getElementById('delete-staff-msg').textContent = `Permanently delete ${target.name} (${target.role})? Their login (${target.email}) will be revoked immediately.`;
+      document.getElementById('delete-staff-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteStaffModal() {
+      ui.pendingDeleteStaffId = null;
+      document.getElementById('delete-staff-modal').classList.add('hidden');
+    }
+
+    function confirmDeleteStaff() {
+      const id = ui.pendingDeleteStaffId;
+      const target = data.team.find(u => u.id === id);
+      if (!target || target.isOwner) return closeDeleteStaffModal();
+      data.team = data.team.filter(u => u.id !== id);
+      data.revokedEmails.push(target.email.toLowerCase());
+      closeDeleteStaffModal();
+      persistToCloud();
+      showToast(`Deleted & revoked ${target.name}'s account`, 'rose');
+      if (ui.currentUser && ui.currentUser.id === id) signOut(true);
+      else renderMoreTab();
+    }
+
+    // ==================== CLIENT SIDE: BEO, PAYMENT PORTAL & GUIDES ====================
+    function handleClientCodeSubmit(e) {
+      e.preventDefault();
+      openClientBeoByCode(document.getElementById('client-code-input').value.trim());
+    }
+
+    function openClientBeoByCode(code) {
+      const ev = data.events.find(x => x.code.toUpperCase() === code.toUpperCase());
+      if (!ev) return showToast(`BEO Code "${code}" not found`, 'rose');
+      ui.activeClientCode = ev.code;
+      ui.paySelectedCode = ev.code;
+      if (ui.side !== 'client') switchSide('client');
+      switchClientTab('beo');
+    }
+
+    function closeClientBeo() {
+      ui.activeClientCode = null;
+      document.getElementById('client-code-input').value = '';
+      renderClientSide();
+    }
+
+    function jumpToPayBeo(code) {
+      ui.paySelectedCode = code;
+      switchClientTab('pay');
+    }
+
+    function approveClientBeo(id) {
+      const ev = data.events.find(x => x.id === id);
+      if (!ev) return;
+      ev.approvedAt = `Dec 13, 2026 • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      pushNotification('Prep Finished', `BEO Signed Off: ${ev.title}`, ev.clientName);
+      renderClientSide();
+    }
+
+    function selectPaymentBeo(code) {
+      ui.paySelectedCode = code;
+      renderClientPaymentPortal();
+    }
+
+    function setGratuity(pct) {
+      ui.payGratuityPct = pct;
+      renderClientPaymentPortal();
+    }
+
+    function setPayMode(mode) {
+      ui.payMode = mode;
+      renderClientPaymentPortal();
+    }
+
+    function getCalculatedCheckout() {
+      const ev = data.events.find(x => x.code === ui.paySelectedCode) || data.events[0];
+      if (!ev) return null;
+      const t = calcEventTotals(ev);
+      const gratuity = ui.payGratuityPct === 'custom'
+        ? Math.max(0, Number(ui.payCustomGratuity) || 0)
+        : Math.round((t.foodSubtotal * (Number(ui.payGratuityPct) / 100)) * 100) / 100;
+      const grandTotalWithTip = t.baseTotal + gratuity;
+      const remainingWithTip = Math.max(0, grandTotalWithTip - t.paid);
+      let payNow = remainingWithTip;
+      if (ui.payMode === 'deposit') payNow = Math.min(remainingWithTip, Math.round((grandTotalWithTip * 0.5) * 100) / 100);
+      if (ui.payMode === 'custom') payNow = Math.max(1, Number(ui.payCustomAmount) || 0);
+      return { ev, ...t, gratuity, grandTotalWithTip, remainingWithTip, payNow };
+    }
+
+    function renderClientPaymentPortal() {
+      const sel = document.getElementById('pay-beo-select');
+      sel.innerHTML = data.events.map(e => `<option value="${e.code}" ${e.code === ui.paySelectedCode ? 'selected' : ''}>${e.code} — ${e.clientName}</option>`).join('');
+
+      const c = getCalculatedCheckout();
+      const body = document.getElementById('client-payment-body');
+      if (!c) { body.innerHTML = ''; return; }
+
+      body.innerHTML = `
+        <div class="card rounded-2xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-cardBorder">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-amberMT/15 text-amberMT-light font-mono text-xs font-bold">${c.ev.code}</span>
+              <h3 class="text-base font-bold text-white mt-1">${c.ev.title}</h3>
+              <p class="text-xs text-slate-400">${c.ev.date} • ${c.ev.location} (${c.ev.miles} mi)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full border font-mono text-[10px] font-bold shrink-0 ${getPayBadgeClasses(c.paymentStatus)}">${c.paymentStatus}</span>
+          </div>
+
+          <!-- Itemized Breakdown -->
+          <div class="p-4 rounded-xl bg-obsidian border border-cardBorder font-mono text-xs space-y-2">
+            <div class="flex justify-between text-slate-300"><span>Food & Beverage (${c.ev.guests} × $${c.ev.rate})</span><span>${fmtMoney(c.foodSubtotal)}</span></div>
+            <div class="flex justify-between text-slate-400"><span>300-Mi Helena Travel (${c.ev.miles} mi)</span><span>${fmtMoney(c.travelFee)}</span></div>
+            <div class="flex justify-between text-slate-400"><span>Event Operations & Admin Fee</span><span>${fmtMoney(c.opsFee)}</span></div>
+            <div class="flex justify-between text-slate-400"><span>Optional Gratuity (${ui.payGratuityPct === 'custom' ? 'Custom' : ui.payGratuityPct + '%'})</span><span>${fmtMoney(c.gratuity)}</span></div>
+            <div class="flex justify-between text-emerald-400 pt-2 border-t border-cardBorder"><span>Already Paid</span><span>- ${fmtMoney(c.paid)}</span></div>
+            <div class="flex justify-between text-white font-bold text-sm pt-2 border-t border-cardBorder"><span>Remaining Balance</span><span class="text-amberMT-light">${fmtMoney(c.remainingWithTip)}</span></div>
+          </div>
+
+          <!-- Gratuity Selector -->
+          <div class="space-y-2">
+            <label class="block text-[11px] font-mono uppercase text-slate-400">Optional Gratuity</label>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${[0, 15, 18, 20, 'custom'].map(g => `
+                <button onclick="setGratuity(${g === 'custom' ? "'custom'" : g})" class="min-h-[38px] rounded-xl text-xs font-mono font-bold border transition ${ui.payGratuityPct === g ? 'bg-amberMT text-obsidian border-amberMT' : 'bg-obsidian text-slate-300 border-cardBorder'}">
+                  ${g === 'custom' ? 'Custom' : g + '%'}
+                </button>`).join('')}
+            </div>
+            ${ui.payGratuityPct === 'custom' ? `<input type="number" min="0" value="${ui.payCustomGratuity}" oninput="ui.payCustomGratuity=this.value; renderClientPaymentPortal();" placeholder="Custom gratuity ($)" class="w-full min-h-[40px] bg-obsidian border border-cardBorder rounded-xl px-3 text-xs font-mono text-white" />` : ''}
+          </div>
+
+          <!-- Amount Selector -->
+          ${c.remainingWithTip > 0 ? `
+          <div class="space-y-2">
+            <label class="block text-[11px] font-mono uppercase text-slate-400">Select Payment Amount</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setPayMode('deposit')" class="min-h-[42px] rounded-xl text-xs font-bold border transition ${ui.payMode === 'deposit' ? 'bg-tealMT text-obsidian border-tealMT' : 'bg-obsidian text-slate-300 border-cardBorder'}">50% Deposit</button>
+              <button onclick="setPayMode('full')" class="min-h-[42px] rounded-xl text-xs font-bold border transition ${ui.payMode === 'full' ? 'bg-tealMT text-obsidian border-tealMT' : 'bg-obsidian text-slate-300 border-cardBorder'}">Full Balance</button>
+              <button onclick="setPayMode('custom')" class="min-h-[42px] rounded-xl text-xs font-bold border transition ${ui.payMode === 'custom' ? 'bg-tealMT text-obsidian border-tealMT' : 'bg-obsidian text-slate-300 border-cardBorder'}">Custom $</button>
+            </div>
+            ${ui.payMode === 'custom' ? `<input type="number" min="1" value="${ui.payCustomAmount}" oninput="ui.payCustomAmount=this.value; renderClientPaymentPortal();" class="w-full min-h-[42px] bg-obsidian border border-cardBorder rounded-xl px-3 text-sm font-mono text-white" />` : ''}
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="space-y-3 pt-2 border-t border-cardBorder">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-slate-400">Amount Due Now</span>
+              <span class="text-lg font-extrabold font-mono text-white">${fmtMoney(c.payNow)}</span>
+            </div>
+
+            <!-- 1. Google Pay -->
+            <button onclick="openGPaySheet()" class="gpay-btn w-full min-h-[52px] rounded-xl flex items-center justify-center gap-2 text-white font-bold text-sm shadow-lg">
+              <span>Pay with</span>
+              <span class="text-base font-extrabold tracking-tight">G <span class="font-medium text-slate-200">Pay</span></span>
+            </button>
+
+            <!-- 2. Stripe Credit/Debit Card -->
+            <form onsubmit="handleStripeCardPay(event)" class="p-4 rounded-xl bg-obsidian border border-cardBorder space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Credit / Debit Card (Stripe)</span>
+                <a href="${data.settings.stripeLink}" target="_blank" rel="noopener" class="text-[11px] font-mono text-indigo-400 hover:underline">Open Stripe Link ↗</a>
+              </div>
+              <input id="card-num" type="text" required placeholder="Card Number (e.g. 4242 4242 4242 4242)" maxlength="19" class="w-full min-h-[42px] bg-cardBg border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-amberMT focus:outline-none" />
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="card-exp" type="text" required placeholder="MM / YY" maxlength="7" class="min-h-[42px] bg-cardBg border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-amberMT focus:outline-none" />
+                <input id="card-cvc" type="text" required placeholder="CVC" maxlength="4" class="min-h-[42px] bg-cardBg border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-amberMT focus:outline-none" />
+              </div>
+              <button type="submit" class="w-full min-h-[44px] rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs transition">
+                Pay ${fmtMoney(c.payNow)} with Card
+              </button>
+            </form>
+
+            <!-- 3. Walmart OnePay / ACH -->
+            <form onsubmit="handleOnePaySubmit(event)" class="p-4 rounded-xl bg-obsidian border border-cardBorder space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-sky-300">Walmart OnePay / ACH Transfer</span>
+                <span class="text-[11px] font-mono text-slate-400">${data.settings.onePayHandle}</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="onepay-ref" type="text" required placeholder="Transfer Reference #" class="flex-1 min-h-[42px] bg-cardBg border border-cardBorder rounded-xl px-3 text-xs font-mono text-white focus:border-sky-400 focus:outline-none" />
+                <button type="submit" class="min-h-[42px] px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-obsidian font-bold text-xs shrink-0">Submit</button>
+              </div>
+            </form>
+          </div>` : `
+          <div class="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-center space-y-1">
+            <div class="text-sm font-bold text-emerald-400">✓ This BEO is Paid in Full</div>
+            <div class="text-xs text-slate-400">Thank you for choosing Hound Creek Catering LLC!</div>
+          </div>`}
+        </div>`;
+    }
+
+    function openGPaySheet() {
+      const c = getCalculatedCheckout();
+      if (!c) return;
+      document.getElementById('gpay-merchant').textContent = data.settings.gpayMerchant;
+      document.getElementById('gpay-invoice-label').textContent = `${c.ev.code} — ${c.ev.clientName}`;
+      document.getElementById('gpay-amount-label').textContent = fmtMoney(c.payNow);
+      document.getElementById('gpay-sheet-modal').classList.remove('hidden');
+    }
+
+    function closeGPaySheet() { document.getElementById('gpay-sheet-modal').classList.add('hidden'); }
+
+    function confirmGPayPayment() {
+      const c = getCalculatedCheckout();
+      const card = document.getElementById('gpay-card-select').value;
+      closeGPaySheet();
+      finalizePayment(c.ev, c.payNow, `Google Pay (${card})`);
+    }
+
+    function handleStripeCardPay(e) {
+      e.preventDefault();
+      const c = getCalculatedCheckout();
+      finalizePayment(c.ev, c.payNow, 'Stripe Credit/Debit Card');
+    }
+
+    function handleOnePaySubmit(e) {
+      e.preventDefault();
+      const c = getCalculatedCheckout();
+      const ref = document.getElementById('onepay-ref').value.trim();
+      finalizePayment(c.ev, c.payNow, `Walmart OnePay (Ref: ${ref})`);
+    }
+
+    function finalizePayment(ev, amount, method) {
+      ev.amountPaid = (Number(ev.amountPaid) || 0) + Number(amount);
+      const txnId = 'TXN-' + Math.floor(10000 + Math.random() * 90000);
+      const dateStr = `Dec 13, 2026 • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      const record = { id: txnId, beoCode: ev.code, clientName: ev.clientName, amount: Number(amount), method, date: dateStr };
+      data.payments.unshift(record);
+      pushNotification('Payment Received', `${fmtMoney(amount)} — ${ev.code} (${method})`, ev.clientName);
+      showReceiptModal(record, ev);
+      renderAll();
+    }
+
+    function showReceiptModal(rec, ev) {
+      const t = calcEventTotals(ev);
+      document.getElementById('receipt-details').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">Transaction ID</span><span class="text-white font-bold">${rec.id}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">BEO Code</span><span class="text-amberMT-light font-bold">${rec.beoCode}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Client</span><span class="text-white">${rec.clientName}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Method</span><span class="text-slate-200">${rec.method}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Timestamp</span><span class="text-slate-300">${rec.date}</span></div>
+        <div class="flex justify-between pt-2 border-t border-cardBorder text-sm"><span class="text-slate-300">Amount Paid</span><span class="text-emerald-400 font-bold">${fmtMoney(rec.amount)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Remaining Balance</span><span class="text-white">${fmtMoney(t.remaining)}</span></div>`;
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() { document.getElementById('receipt-modal').classList.add('hidden'); }
+
+    function switchGuideSubTab(sub) {
+      ui.guideSubTab = sub;
+      document.getElementById('guide-sub-plans').classList.toggle('hidden', sub !== 'plans');
+      document.getElementById('guide-sub-book').classList.toggle('hidden', sub !== 'book');
+      ['plans', 'book'].forEach(s => {
+        const btn = document.getElementById(`gsub-${s}`);
+        btn.className = s === sub ? 'min-h-[38px] rounded-lg text-xs font-bold bg-tealMT text-obsidian transition' : 'min-h-[38px] rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+    }
+
+    function handleRiverBooking(e, payImmediately) {
+      if (e) e.preventDefault();
+      const guide = document.getElementById('rb-guide').value.trim();
+      if (!guide) return showToast('Enter Guide / Outfitter Name', 'rose');
+      const loc = document.getElementById('rb-ramp').value;
+      const route = lookupMontanaRoute(loc);
+      const pkg = document.getElementById('rb-pkg').value;
+      const rate = pkg.includes('$28') ? 28 : pkg.includes('$45') ? 45 : 65;
+      const code = 'HC-RV' + Math.floor(10 + Math.random() * 90);
+      const newEv = {
+        id: 'ev-' + Date.now(),
+        code,
+        type: 'River Drop',
+        title: `${guide} — ${pkg.split(' (')[0]}`,
+        clientName: guide,
+        date: document.getElementById('rb-date').value || ANCHOR_TODAY,
+        startTime: document.getElementById('rb-time').value || '07:00',
+        location: loc,
+        miles: route.miles,
+        driveMins: route.mins,
+        setupMins: 15,
+        guests: Number(document.getElementById('rb-anglers').value) || 6,
+        rate,
+        opsFee: 35,
+        amountPaid: 0,
+        prepStatus: 'Not Prepped Yet',
+        approvedAt: null,
+        menu: [pkg.split(' (')[0], 'Hot Coffee & River Snacks'],
+        runOfShow: [{ time: document.getElementById('rb-time').value || '07:00', task: 'Boat Ramp Put-In Delivery' }],
+        notes: document.getElementById('rb-notes').value.trim(),
+      };
+      data.events.unshift(newEv);
+      pushNotification('Not Prepped Yet', `New River Booking: ${newEv.title}`, guide);
+      document.getElementById('rb-guide').value = '';
+      if (payImmediately) {
+        jumpToPayBeo(code);
+      } else {
+        switchGuideSubTab('plans');
+        renderClientSide();
+      }
+    }
+
+    function renderClientSide() {
+      // 1. My BEO
+      const gate = document.getElementById('client-beo-gate');
+      const dossier = document.getElementById('client-beo-dossier');
+      if (!ui.activeClientCode) {
+        gate.classList.remove('hidden');
+        dossier.classList.add('hidden');
+      } else {
+        const ev = data.events.find(x => x.code === ui.activeClientCode);
+        if (!ev) { ui.activeClientCode = null; return renderClientSide(); }
+        gate.classList.add('hidden');
+        dossier.classList.remove('hidden');
+        const t = calcEventTotals(ev);
+        const mapsUrl = buildGoogleMapsUrl(ev.location);
+
+        dossier.innerHTML = `
+          <div class="no-print flex flex-wrap items-center justify-between gap-2">
+            <button onclick="closeClientBeo()" class="min-h-[40px] px-3.5 rounded-xl bg-white/5 text-xs font-semibold text-slate-300">← Switch Code</button>
+            <div class="flex gap-2">
+              <button onclick="window.print()" class="min-h-[40px] px-3.5 rounded-xl bg-white/10 text-white font-bold text-xs">Print / PDF</button>
+              <button onclick="jumpToPayBeo('${ev.code}')" class="min-h-[40px] px-4 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs">Pay Deposit / Balance</button>
+            </div>
+          </div>
+          <div class="print-area card rounded-2xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-cardBorder">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-amberMT/15 text-amberMT-light font-mono text-xs font-bold">${ev.code}</span>
+                  <span class="px-2.5 py-1 rounded-full border font-mono text-[10px] font-bold ${getPayBadgeClasses(t.paymentStatus)}">${t.paymentStatus}</span>
+                </div>
+                <h2 class="text-xl font-bold text-white mt-2">${ev.title}</h2>
+                <p class="text-xs text-slate-400">${ev.clientName} • ${ev.location}</p>
+              </div>
+              <div class="font-mono text-xs sm:text-right space-y-1">
+                <div class="font-bold text-white">${ev.date} • ${fmtTime12(ev.startTime)}</div>
+                <div class="text-slate-400">${ev.guests} Guests</div>
+                <a href="${mapsUrl}" target="_blank" rel="noopener" class="no-print inline-block text-tealMT-light hover:underline">Open Venue in Google Maps ↗</a>
+              </div>
+            </div>
+
+            <!-- Live Kitchen Prep Status -->
+            <div class="p-4 rounded-xl bg-obsidian border border-cardBorder space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-400 uppercase">Live Kitchen Prep Status</span>
+                <span class="px-2.5 py-0.5 rounded-full border font-bold ${getPrepBadgeClasses(ev.prepStatus)}">${ev.prepStatus}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${PREP_STATES.map((st, idx) => {
+                  const curIdx = PREP_STATES.indexOf(ev.prepStatus);
+                  const active = idx <= curIdx;
+                  return `<div class="h-2 rounded-full ${active ? (ev.prepStatus === 'Prep Finished' ? 'bg-emerald-400' : ev.prepStatus === 'Prepping' ? 'bg-amberMT' : 'bg-rose-400') : 'bg-white/10'}"></div>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Rustic Montana Menu -->
+            <div>
+              <h3 class="text-xs font-mono uppercase text-amberMT-light mb-2.5">Rustic Western Rocky Mountain Menu</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${ev.menu.map(m => `<li class="p-3 rounded-xl bg-obsidian border border-cardBorder text-xs sm:text-sm text-slate-200">• ${m}</li>`).join('')}
+              </ul>
+            </div>
+
+            <!-- Pricing Summary -->
+            <div class="p-4 rounded-xl bg-obsidian border border-amberMT/30 font-mono text-xs space-y-1.5">
+              <div class="flex justify-between text-slate-400"><span>Catering (${ev.guests} × $${ev.rate})</span><span>${fmtMoney(t.foodSubtotal)}</span></div>
+              <div class="flex justify-between text-slate-400"><span>300-Mi Helena Travel (${ev.miles} mi)</span><span>${fmtMoney(t.travelFee)}</span></div>
+              <div class="flex justify-between text-slate-400"><span>Event Ops & Admin Fee</span><span>${fmtMoney(t.opsFee)}</span></div>
+              <div class="flex justify-between text-emerald-400 pt-1.5 border-t border-cardBorder"><span>Paid to Date</span><span>- ${fmtMoney(t.paid)}</span></div>
+              <div class="flex justify-between text-white font-bold text-sm pt-1.5 border-t border-cardBorder"><span>Remaining Balance</span><span class="text-amberMT-light">${fmtMoney(t.remaining)}</span></div>
+            </div>
+
+            <!-- Sign Off + Pay CTA -->
+            <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="approveClientBeo('${ev.id}')" class="min-h-[46px] px-4 rounded-xl font-bold text-xs border transition ${ev.approvedAt ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-white/5 border-cardBorder text-white hover:bg-white/10'}">
+                ${ev.approvedAt ? `✓ BEO Approved (${ev.approvedAt})` : 'Approve & Sign Off BEO'}
+              </button>
+              <button onclick="jumpToPayBeo('${ev.code}')" class="min-h-[46px] px-4 rounded-xl bg-amberMT hover:bg-amberMT-light text-obsidian font-bold text-xs transition">
+                Pay Deposit / Balance (${fmtMoney(t.remaining)}) →
+              </button>
+            </div>
+          </div>`;
+      }
+
+      // 2. Payment Portal
+      if (ui.clientTab === 'pay') renderClientPaymentPortal();
+
+      // 3. River Guides
+      const riverDrops = data.events.filter(e => e.type === 'River Drop');
+      document.getElementById('guide-sub-plans').innerHTML = riverDrops.map(ev => `
+        <div class="card rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-tealMT/15 text-tealMT-light font-mono text-[10px] font-bold">${ev.code}</span>
+              <h4 class="text-sm font-bold text-white mt-1">${ev.title}</h4>
+              <p class="text-xs text-slate-400">${ev.location}</p>
+            </div>
+            <div class="text-right font-mono shrink-0">
+              <div class="text-xs font-bold text-tealMT-light">${fmtTime12(ev.startTime)}</div>
+              <div class="text-[10px] text-slate-500">${ev.date}</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-cardBorder text-xs">
+            <a href="${buildGoogleMapsUrl(ev.location)}" target="_blank" rel="noopener" class="font-mono text-tealMT-light hover:underline">Put-In Pin ↗</a>
+            <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${getPrepBadgeClasses(ev.prepStatus)}">${ev.prepStatus}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    // ==================== ADMIN PLANNER & PREP CONTROLS ====================
+    function setPrepStatus(eventId, newStatus) {
+      const ev = data.events.find(e => e.id === eventId);
+      if (!ev || ev.prepStatus === newStatus) return;
+      ev.prepStatus = newStatus;
+      pushNotification(newStatus, ev.title, ui.currentUser ? ui.currentUser.name : 'Admin');
+      renderAll();
+    }
+
+    function buildEventCardHTML(ev) {
+      const { leaveFormatted } = calcLeaveKitchen(ev.startTime, ev.driveMins, ev.setupMins);
+      const t = calcEventTotals(ev);
+      const mapsUrl = buildGoogleMapsUrl(ev.location);
+      const typeColor = ev.type === 'River Drop' ? 'bg-tealMT/15 text-tealMT-light border-tealMT/30' : 'bg-amberMT/15 text-amberMT-light border-amberMT/30';
+
+      return `
+        <div class="card rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${typeColor}">${ev.type}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${getPayBadgeClasses(t.paymentStatus)}">${t.paymentStatus}</span>
+                <span class="text-[11px] font-mono text-slate-400">${ev.code}</span>
+              </div>
+              <h4 class="text-sm sm:text-base font-bold text-white mt-1 leading-snug">${ev.title}</h4>
+              <p class="text-xs text-slate-400 mt-0.5">${ev.location} • ${ev.guests} guests</p>
+            </div>
+            <div class="text-right font-mono shrink-0">
+              <div class="text-xs font-bold text-white">${fmtTime12(ev.startTime)}</div>
+              <div class="text-[10px] text-slate-500">${ev.date}</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-obsidian border border-amberMT/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="text-[11px] font-mono font-bold text-amberMT-light">LEAVE KITCHEN BY: ${leaveFormatted}</div>
+              <div class="text-[11px] font-mono text-slate-400">Drive: ${ev.driveMins}m (${ev.miles} mi) + Setup: ${ev.setupMins}m → ${fmtTime12(ev.startTime)}</div>
+            </div>
+            <a href="${mapsUrl}" target="_blank" rel="noopener" class="min-h-[38px] px-3 rounded-lg bg-tealMT/15 hover:bg-tealMT/25 border border-tealMT/35 text-tealMT-light text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition">
+              Open Google Maps ↗
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 pt-1">
+            ${PREP_STATES.map(st => {
+              const active = ev.prepStatus === st;
+              const cls = active
+                ? (st === 'Prep Finished' ? 'bg-emerald-500 text-obsidian border-emerald-400 font-bold' : st === 'Prepping' ? 'bg-amberMT text-obsidian border-amberMT-light font-bold' : 'bg-rose-500 text-white border-rose-400 font-bold')
+                : 'bg-obsidian border-cardBorder text-slate-400 hover:text-white';
+              return `<button onclick="setPrepStatus('${ev.id}', '${st}')" class="min-h-[38px] px-1.5 rounded-xl border text-[11px] leading-tight transition text-center ${cls}">${st}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function setPlannerMode(mode) { ui.plannerMode = mode; renderPlanner(); }
+    function shiftPlannerDate(delta) {
+      if (ui.plannerMode === 'daily') ui.selectedDate = addDaysISO(ui.selectedDate, delta);
+      else if (ui.plannerMode === 'weekly') ui.selectedDate = addDaysISO(ui.selectedDate, delta * 7);
+      else {
+        let { year, month } = ui.monthCursor;
+        month += delta;
+        if (month < 0) { month = 11; year--; }
+        if (month > 11) { month = 0; year++; }
+        ui.monthCursor = { year, month };
+      }
+      renderPlanner();
+    }
+    function resetPlannerToday() { ui.selectedDate = ANCHOR_TODAY; ui.monthCursor = { year: 2026, month: 11 }; renderPlanner(); }
+    function selectDateInPlanner(iso) { ui.selectedDate = iso; renderPlanner(); }
+
+    function renderPlanner() {
+      const todayEvs = data.events.filter(e => e.date === ANCHOR_TODAY);
+      const prepDone = data.events.filter(e => e.prepStatus === 'Prep Finished').length;
+      const totalOutstanding = data.events.reduce((s, e) => s + calcEventTotals(e).remaining, 0);
+      const unpaidCnt = data.events.filter(e => calcEventTotals(e).remaining > 0).length;
+
+      document.getElementById('kpi-today').textContent = todayEvs.length;
+      document.getElementById('kpi-prep-done').textContent = prepDone;
+      document.getElementById('kpi-pending-pay').textContent = fmtMoney(totalOutstanding).replace('.00', '');
+      document.getElementById('kpi-leads').textContent = data.leads.length;
+      document.getElementById('dtab-badge-unpaid').textContent = unpaidCnt;
+      document.getElementById('dtab-badge-leads').textContent = data.leads.length;
+      document.getElementById('mtab-lead-dot').classList.toggle('hidden', data.leads.length === 0);
+
+      ['daily', 'weekly', 'monthly'].forEach(m => {
+        const btn = document.getElementById(`pmode-${m}`);
+        btn.className = m === ui.plannerMode ? 'min-h-[40px] rounded-lg text-xs font-bold bg-amberMT text-obsidian transition' : 'min-h-[40px] rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+
+      const content = document.getElementById('planner-content');
+      const dObj = parseISO(ui.selectedDate);
+
+      if (ui.plannerMode === 'daily') {
+        document.getElementById('planner-date-label').textContent = dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        const list = data.events.filter(e => e.date === ui.selectedDate).sort((a, b) => a.startTime.localeCompare(b.startTime));
+        content.innerHTML = list.length === 0
+          ? `<div class="card rounded-2xl p-8 text-center text-xs text-slate-400">No events on ${ui.selectedDate}.</div>`
+          : list.map(buildEventCardHTML).join('');
+      } else if (ui.plannerMode === 'weekly') {
+        const start = new Date(dObj);
+        start.setDate(dObj.getDate() - dObj.getDay());
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        document.getElementById('planner-date-label').textContent = `${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+        const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return { date: d, iso: toISO(d) }; });
+        const strip = `<div class="grid grid-cols-7 gap-1.5">${days.map(({ date, iso }) => {
+          const evs = data.events.filter(e => e.date === iso);
+          const active = iso === ui.selectedDate;
+          return `<button onclick="selectDateInPlanner('${iso}')" class="min-h-[58px] py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition ${active ? 'bg-amberMT text-obsidian border-amberMT font-bold' : 'bg-cardBg border-cardBorder text-slate-300'}"><span class="text-[10px] uppercase">${date.toLocaleDateString('en-US', { weekday: 'narrow' })}</span><span class="text-xs font-mono font-bold">${date.getDate()}</span><div class="flex gap-0.5 h-1.5">${evs.slice(0, 3).map(e => `<span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-obsidian' : e.prepStatus === 'Prep Finished' ? 'bg-emerald-400' : e.prepStatus === 'Prepping' ? 'bg-amberMT' : 'bg-rose-400'}"></span>`).join('')}</div></button>`;
+        }).join('')}</div>`;
+        const dayEvs = data.events.filter(e => e.date === ui.selectedDate).sort((a, b) => a.startTime.localeCompare(b.startTime));
+        content.innerHTML = strip + (dayEvs.length === 0 ? `<div class="card rounded-2xl p-8 text-center text-xs text-slate-400">No events on ${ui.selectedDate}.</div>` : `<div class="space-y-3">${dayEvs.map(buildEventCardHTML).join('')}</div>`);
+      } else {
+        const { year, month } = ui.monthCursor;
+        const mDate = new Date(year, month, 1);
+        document.getElementById('planner-date-label').textContent = mDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        const firstDay = mDate.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        let cells = '';
+        for (let i = 0; i < firstDay; i++) cells += `<div class="aspect-square rounded-xl bg-obsidian/40"></div>`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const evs = data.events.filter(e => e.date === iso);
+          const selected = iso === ui.selectedDate;
+          cells += `<button onclick="selectDateInPlanner('${iso}')" class="aspect-square rounded-xl p-1 flex flex-col items-center justify-between border transition ${selected ? 'bg-amberMT/20 border-amberMT text-white' : 'bg-obsidian border-cardBorder text-slate-300'}"><span class="text-xs font-mono font-semibold">${day}</span><div class="flex gap-0.5 flex-wrap justify-center">${evs.slice(0, 3).map(e => `<span class="w-1.5 h-1.5 rounded-full ${e.prepStatus === 'Prep Finished' ? 'bg-emerald-400' : e.prepStatus === 'Prepping' ? 'bg-amberMT' : 'bg-rose-400'}"></span>`).join('')}</div></button>`;
+        }
+        const dayEvs = data.events.filter(e => e.date === ui.selectedDate).sort((a, b) => a.startTime.localeCompare(b.startTime));
+        content.innerHTML = `<div class="card rounded-2xl p-4 space-y-3"><div class="grid grid-cols-7 gap-1 text-center text-[10px] font-mono text-slate-500"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div><div class="grid grid-cols-7 gap-1.5">${cells}</div></div><div class="space-y-3">${dayEvs.length === 0 ? `<div class="card rounded-2xl p-6 text-center text-xs text-slate-400">Open day.</div>` : dayEvs.map(buildEventCardHTML).join('')}</div>`;
+      }
+    }
+
+    // ==================== ADMIN PAYMENTS MANAGER ====================
+    function renderAdminPayments() {
+      let collected = 0, outstanding = 0, paidCnt = 0, unpaidCnt = 0;
+      data.events.forEach(ev => {
+        const t = calcEventTotals(ev);
+        collected += t.paid;
+        outstanding += t.remaining;
+        if (t.paymentStatus === 'Paid in Full') paidCnt++;
+        else unpaidCnt++;
+      });
+      document.getElementById('pay-kpi-collected').textContent = fmtMoney(collected);
+      document.getElementById('pay-kpi-outstanding').textContent = fmtMoney(outstanding);
+      document.getElementById('pay-kpi-paid-cnt').textContent = paidCnt;
+      document.getElementById('pay-kpi-unpaid-cnt').textContent = unpaidCnt;
+
+      document.getElementById('gw-gpay').value = data.settings.gpayMerchant;
+      document.getElementById('gw-stripe').value = data.settings.stripeLink;
+      document.getElementById('gw-onepay').value = data.settings.onePayHandle;
+
+      document.getElementById('admin-invoice-list').innerHTML = data.events.map(ev => {
+        const t = calcEventTotals(ev);
+        const payLink = `${window.location.origin}${window.location.pathname}?pay=${ev.code}`;
+        return `
+          <div class="card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-amberMT-light">${ev.code}</span>
+                  <span class="px-2 py-0.5 rounded-full border font-mono text-[10px] font-bold ${getPayBadgeClasses(t.paymentStatus)}">${t.paymentStatus}</span>
+                </div>
+                <h4 class="text-sm font-bold text-white mt-1">${ev.title}</h4>
+                <p class="text-xs text-slate-400">${ev.clientName} • ${ev.date}</p>
+              </div>
+              <div class="text-right font-mono text-xs shrink-0">
+                <div class="text-white font-bold">Total: ${fmtMoney(t.baseTotal)}</div>
+                <div class="text-emerald-400">Paid: ${fmtMoney(t.paid)}</div>
+                <div class="text-amberMT-light">Due: ${fmtMoney(t.remaining)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-cardBorder">
+              <button onclick="copyTextToClipboard('${payLink}', 'Client Payment Link copied!')" class="min-h-[38px] px-3 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200">Copy Payment Link</button>
+              <button onclick="openManualPayModal('${ev.id}')" class="min-h-[38px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-400 text-xs font-bold">Record Payment</button>
+              <button onclick="jumpToPayBeo('${ev.code}'); switchSide('client');" class="min-h-[38px] px-3 rounded-xl bg-amberMT/15 text-amberMT-light text-xs font-bold">Client Checkout ↗</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function saveGatewaySettings() {
+      data.settings.gpayMerchant = document.getElementById('gw-gpay').value.trim() || 'Hound Creek Catering LLC';
+      data.settings.stripeLink = document.getElementById('gw-stripe').value.trim();
+      data.settings.onePayHandle = document.getElementById('gw-onepay').value.trim();
+      persistToCloud();
+      showToast('Payment Gateway settings saved', 'emerald');
+    }
+
+    function openManualPayModal(evId) {
+      const ev = data.events.find(e => e.id === evId);
+      if (!ev) return;
+      ui.manualPayEventId = evId;
+      const t = calcEventTotals(ev);
+      document.getElementById('mp-label').textContent = `${ev.code} — Remaining: ${fmtMoney(t.remaining)}`;
+      document.getElementById('mp-amount').value = t.remaining > 0 ? t.remaining.toFixed(2) : '';
+      document.getElementById('manual-pay-modal').classList.remove('hidden');
+    }
+
+    function closeManualPayModal() { ui.manualPayEventId = null; document.getElementById('manual-pay-modal').classList.add('hidden'); }
+
+    function submitManualPayment(e) {
+      e.preventDefault();
+      const ev = data.events.find(x => x.id === ui.manualPayEventId);
+      const amt = Number(document.getElementById('mp-amount').value);
+      const method = document.getElementById('mp-method').value;
+      closeManualPayModal();
+      if (ev && amt > 0) finalizePayment(ev, amt, method);
+    }
+
+    // ==================== ADMIN DISPATCH (GOOGLE MAPS) ====================
+    function applyDispatchPreset() {
+      const val = document.getElementById('qc-preset').value;
+      document.getElementById('qc-custom-row').classList.toggle('hidden', val !== 'custom');
+      runQuickCalc();
+    }
+
+    function runQuickCalc() {
+      const preset = document.getElementById('qc-preset').value;
+      let dest = 'Craig Boat Ramp, Craig, MT', driveMins = 45;
+      if (preset === 'custom') {
+        dest = document.getElementById('qc-custom-dest').value.trim() || 'Helena, MT';
+        driveMins = Number(document.getElementById('qc-custom-mins').value) || 30;
+      } else {
+        const [d, m] = preset.split('|');
+        dest = d; driveMins = Number(m);
+      }
+      const time = document.getElementById('qc-time').value || '17:30';
+      const setup = Number(document.getElementById('qc-setup').value) || 45;
+      const { leaveFormatted, loadFormatted } = calcLeaveKitchen(time, driveMins, setup);
+      const mapsUrl = buildGoogleMapsUrl(dest);
+
+      document.getElementById('qc-output').innerHTML = `
+        <div class="space-y-1">
+          <div class="text-xs font-mono font-bold text-amberMT-light">LEAVE KITCHEN BY: ${leaveFormatted}</div>
+          <div class="text-[11px] font-mono text-slate-300">Load Van: ${loadFormatted} • Drive: ${driveMins}m • Setup: ${setup}m → Event: ${fmtTime12(time)}</div>
+        </div>
+        <a href="${mapsUrl}" target="_blank" rel="noopener" class="min-h-[42px] px-4 rounded-xl bg-tealMT hover:bg-tealMT-light text-obsidian font-bold text-xs flex items-center justify-center shrink-0 transition">
+          Launch Google Maps Directions ↗
+        </a>`;
+    }
+
+    function renderDispatch() {
+      runQuickCalc();
+      const sorted = [...data.events].sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return calcLeaveKitchen(a.startTime, a.driveMins, a.setupMins).leaveMins - calcLeaveKitchen(b.startTime, b.driveMins, b.setupMins).leaveMins;
+      });
+      document.getElementById('dispatch-queue').innerHTML = sorted.map(buildEventCardHTML).join('');
+    }
+
+    // ==================== GOOGLE GEMINI AI COPILOT ====================
+    async function callGeminiAPI(promptText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const liveContext = data.events.map(e => {
+        const { leaveFormatted } = calcLeaveKitchen(e.startTime, e.driveMins, e.setupMins);
+        const t = calcEventTotals(e);
+        return `- [${e.code}] ${e.date} ${fmtTime12(e.startTime)} | ${e.title} (${e.location}, ${e.guests} guests) | Leave Kitchen: ${leaveFormatted} | Prep: ${e.prepStatus} | Pay: ${t.paymentStatus} (Due ${fmtMoney(t.remaining)})`;
+      }).join('\n');
+
+      const systemPrompt = `You are the official Google Gemini AI Chef & Operations Copilot for Hound Creek Catering LLC (Helena, MT, 300-mile radius, www.houndcreekcateringmt.com).
+Culinary style: Simple, hearty, rustic Western Rocky Mountain cuisine using Montana-available ingredients (Prime Rib, Ribeye, Smoked Trout, Huckleberries, Chokecherries, Hasselback Potatoes, Chorizo Breakfast Burritos). NEVER suggest truffle oil, bison carpaccio, yuca, or jicama.
+Be concise, practical, and use clean bullet points.
+LIVE APP SCHEDULE:\n${liveContext}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let i = 0; i <= delays.length; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error('Empty response');
+        } catch (err) {
+          if (i < delays.length) {
+            await new Promise(r => setTimeout(r, delays[i]));
+          } else {
+            return `I couldn't reach the Gemini API right now, so here is a quick local summary based on your live schedule:\n\n${liveContext}`;
+          }
+        }
+      }
+    }
+
+    function appendGeminiMsg(role, text) {
+      const box = document.getElementById('gemini-chat-box');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'ml-auto max-w-[85%] p-3 rounded-xl bg-amberMT/15 border border-amberMT/35 text-xs text-amberMT-light font-medium';
+        div.textContent = text;
+      } else {
+        const formatted = text
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+          .replace(/\n/g, '<br/>');
+        div.className = 'p-3.5 rounded-xl bg-cardBg border border-tealMT/25 text-xs text-slate-200 leading-relaxed space-y-2';
+        div.innerHTML = `<div>${formatted}</div><div class="pt-1 flex justify-end"><button class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-mono text-tealMT-light">Copy Response</button></div>`;
+        div.querySelector('button').onclick = () => copyTextToClipboard(text, 'Gemini response copied!');
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function runGeminiPrompt(promptText) {
+      const btn = document.getElementById('gemini-send-btn');
+      appendGeminiMsg('user', promptText);
+      btn.disabled = true;
+      btn.textContent = '...';
+      const reply = await callGeminiAPI(promptText);
+      appendGeminiMsg('model', reply);
+      btn.disabled = false;
+      btn.textContent = 'Send';
+    }
+
+    function handleGeminiFormSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('gemini-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      runGeminiPrompt(text);
+    }
+
+    // ==================== MORE TAB (TEAM, WEBSITE SYNC, BEO MANAGER) ====================
+    function renderMoreTab() {
+      const u = ui.currentUser;
+      if (u) {
+        document.getElementById('team-current-user').innerHTML = `
+          <div>
+            <div class="text-xs font-mono uppercase text-amberMT-light">${u.role}</div>
+            <div class="text-base font-bold text-white">${u.name}</div>
+            <div class="text-xs font-mono text-slate-400">${u.email}</div>
+          </div>
+          <button onclick="signOut(false)" class="min-h-[42px] px-4 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-cardBorder hover:border-rose-500/40 text-xs font-bold text-slate-200 hover:text-rose-300 transition">Sign Out</button>`;
+        document.getElementById('sidebar-user-card').innerHTML = `
+          <div class="text-xs font-bold text-white truncate">${u.name}</div>
+          <div class="text-[11px] font-mono text-amberMT-light">${u.role}</div>
+          <button onclick="signOut(false)" class="w-full py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-slate-300">Sign Out</button>`;
+        document.getElementById('team-add-card').classList.toggle('hidden', !u.isOwner);
+        document.getElementById('team-roster-list').innerHTML = data.team.map(m => `
+          <div class="card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2"><span class="text-sm font-bold text-white truncate">${m.name}</span>${m.isOwner ? `<span class="px-2 py-0.5 rounded bg-amberMT/15 text-amberMT-light text-[10px] font-mono font-bold">OWNER</span>` : ''}</div>
+              <div class="text-xs text-slate-400">${m.role} • Joined ${m.joined}</div>
+              <div class="text-[11px] font-mono text-slate-500 truncate mt-0.5">${m.email}</div>
+            </div>
+            ${!m.isOwner && u.isOwner ? `<button onclick="openDeleteStaffModal('${m.id}')" class="min-h-[40px] px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/35 text-xs font-bold shrink-0 transition">Delete & Revoke</button>` : `<span class="text-[10px] font-mono text-emerald-400 shrink-0">ACTIVE</span>`}
+          </div>`).join('');
+      }
+
+      // Website Sync Leads
+      document.getElementById('sync-leads-list').innerHTML = data.leads.length === 0
+        ? `<div class="col-span-full p-6 rounded-xl bg-obsidian border border-cardBorder text-center text-xs text-slate-500">No pending website leads.</div>`
+        : data.leads.map(l => `
+          <div class="p-4 rounded-xl bg-obsidian border border-amberMT/25 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono"><span class="text-amberMT-light font-bold">WEBSITE INQUIRY</span><span class="text-slate-500">${l.receivedAt}</span></div>
+              <h4 class="text-sm font-bold text-white mt-1.5">${l.clientName}</h4>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">${l.date} • ${l.location} • ${l.guests} guests</p>
+              <p class="text-xs text-slate-400 mt-2">${l.notes}</p>
+            </div>
+            <button onclick="approveLead('${l.id}')" class="w-full min-h-[40px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs transition">Approve → Create BEO, Invoice & Add to Planner</button>
+          </div>`).join('');
+
+      renderBeoManager();
+    }
+
+    function renderBeoManager() {
+      const q = (document.getElementById('beo-search')?.value || '').toLowerCase();
+      const filtered = data.events.filter(e => e.title.toLowerCase().includes(q) || e.code.toLowerCase().includes(q) || e.location.toLowerCase().includes(q));
+      document.getElementById('admin-beo-list').innerHTML = filtered.map(ev => {
+        const t = calcEventTotals(ev);
+        return `
+          <div class="card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amberMT/15 text-amberMT-light font-mono text-xs font-bold">${ev.code}</span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border ${getPayBadgeClasses(t.paymentStatus)}">${t.paymentStatus}</span>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white">${ev.title}</h4>
+              <p class="text-xs text-slate-400">${ev.date} • ${ev.location} • ${ev.guests} guests</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-cardBorder">
+              <span class="text-[11px] font-mono text-slate-400">${fmtMoney(t.baseTotal)}</span>
+              <button onclick="openClientBeoByCode('${ev.code}')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-amberMT-light">Client Preview →</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function simulateWebsiteLead() {
+      data.leads.unshift({
+        id: 'lead-' + Date.now(),
+        clientName: 'Big Sky Timber Lodge Banquet',
+        type: 'Catering / BEO',
+        date: '2026-12-29',
+        startTime: '18:00',
+        location: 'Big Sky, MT',
+        guests: 60,
+        notes: 'Simulated submission from www.houndcreekcateringmt.com: Rustic Montana Prime Rib Feast.',
+        receivedAt: 'Just now',
+      });
+      pushNotification('Not Prepped Yet', 'New Website Lead: Big Sky Timber Lodge Banquet', 'houndcreekcateringmt.com');
+      renderAll();
+    }
+
+    function approveLead(id) {
+      const l = data.leads.find(x => x.id === id);
+      if (!l) return;
+      const route = lookupMontanaRoute(l.location);
+      const code = 'HC-' + Math.floor(1000 + Math.random() * 9000);
+      data.events.unshift({
+        id: 'ev-' + Date.now(),
+        code,
+        type: l.type,
+        title: l.clientName,
+        clientName: l.clientName,
+        date: l.date,
+        startTime: l.startTime || '17:00',
+        location: l.location,
+        miles: route.miles,
+        driveMins: route.mins,
+        setupMins: l.type === 'River Drop' ? 20 : 60,
+        guests: l.guests,
+        rate: 80,
+        opsFee: 250,
+        amountPaid: 0,
+        prepStatus: 'Not Prepped Yet',
+        approvedAt: null,
+        menu: ['Huckleberry BBQ Meatballs', 'Slow-Roasted Montana Prime Rib', 'Garlic Hasselback Potatoes', 'Warm Huckleberry Cobbler'],
+        runOfShow: [{ time: l.startTime || '17:00', task: 'Service Begins' }],
+        notes: l.notes,
+      });
+      data.leads = data.leads.filter(x => x.id !== id);
+      pushNotification('Not Prepped Yet', `Approved BEO ${code}: ${l.clientName}`, ui.currentUser?.name || 'Admin');
+      renderAll();
+    }
+
+    function openWebhookModal() {
+      document.getElementById('webhook-code').textContent =
+`<!-- Paste into www.houndcreekcateringmt.com booking form -->
+<script>
+function pushLeadToHoundCreekApp(form) {
+  const q = new URLSearchParams({
+    syncLead: form.name.value,
+    date: form.date.value,
+    location: form.venue.value,
+    guests: form.guests.value
+  });
+  window.location.href = "${window.location.origin}${window.location.pathname}?" + q.toString();
+}
+<\/script>`;
+      document.getElementById('webhook-modal').classList.remove('hidden');
+    }
+
+    function closeWebhookModal() { document.getElementById('webhook-modal').classList.add('hidden'); }
+
+    // ==================== ADD EVENT MODAL ====================
+    function openAddEventModal() {
+      document.getElementById('em-date').value = ui.selectedDate;
+      previewEventModalCalc();
+      document.getElementById('event-modal').classList.remove('hidden');
+    }
+    function closeAddEventModal() { document.getElementById('event-modal').classList.add('hidden'); }
+    function previewEventModalCalc() {
+      const loc = document.getElementById('em-loc').value.trim();
+      const time = document.getElementById('em-time').value || '17:30';
+      const route = lookupMontanaRoute(loc);
+      const { leaveFormatted } = calcLeaveKitchen(time, route.mins, 60);
+      document.getElementById('em-calc-preview').innerHTML = `LEAVE KITCHEN BY: <strong>${leaveFormatted}</strong> • Drive: ${route.mins}m (${route.miles} mi) • Travel Fee: ${fmtMoney(calcTravelFee(route.miles))}`;
+    }
+    function handleAddEvent(e) {
+      e.preventDefault();
+      const loc = document.getElementById('em-loc').value.trim();
+      const route = lookupMontanaRoute(loc);
+      const code = 'HC-' + Math.floor(1000 + Math.random() * 9000);
+      const newEv = {
+        id: 'ev-' + Date.now(),
+        code,
+        type: document.getElementById('em-type').value,
+        title: document.getElementById('em-title').value.trim(),
+        clientName: document.getElementById('em-title').value.trim(),
+        date: document.getElementById('em-date').value,
+        startTime: document.getElementById('em-time').value,
+        location: loc,
+        miles: route.miles,
+        driveMins: route.mins,
+        setupMins: 60,
+        guests: Number(document.getElementById('em-guests').value) || 50,
+        rate: Number(document.getElementById('em-rate').value) || 75,
+        opsFee: 250,
+        amountPaid: 0,
+        prepStatus: 'Not Prepped Yet',
+        approvedAt: null,
+        menu: ['Huckleberry BBQ Meatballs', 'Shaved Pear Salad', 'Slow-Roasted Montana Prime Rib', 'Garlic Hasselback Potatoes'],
+        runOfShow: [{ time: document.getElementById('em-time').value, task: 'Service Begins' }],
+        notes: 'Created in Admin Planner.',
+      };
+      data.events.unshift(newEv);
+      closeAddEventModal();
+      pushNotification('Not Prepped Yet', `Created BEO ${code}: ${newEv.title}`, ui.currentUser?.name || 'Admin');
+      renderAll();
+    }
+
+    // ==================== URL BRIDGE & MASTER RENDER ====================
+    function checkUrlParams() {
+      const p = new URLSearchParams(window.location.search);
+      const payCode = p.get('pay');
+      if (payCode) {
+        ui.paySelectedCode = payCode;
+        ui.side = 'client';
+        ui.clientTab = 'pay';
+      }
+      const leadName = p.get('syncLead');
+      if (leadName) {
+        data.leads.unshift({
+          id: 'lead-' + Date.now(),
+          clientName: leadName,
+          type: 'Catering / BEO',
+          date: p.get('date') || '2026-12-22',
+          startTime: '17:00',
+          location: p.get('location') || 'Helena, MT',
+          guests: Number(p.get('guests') || 50),
+          notes: 'Synced automatically from www.houndcreekcateringmt.com.',
+          receivedAt: 'URL Sync • Just now',
+        });
+        window.history.replaceState({}, document.title, window.location.pathname);
+        showToast(`Synced website lead: ${leadName}`, 'teal');
+      }
+    }
+
+    function renderAll() {
+      if (ui.side === 'client') {
+        renderClientSide();
+      } else if (ui.currentUser) {
+        if (ui.adminTab === 'planner') renderPlanner();
+        else if (ui.adminTab === 'payments') renderAdminPayments();
+        else if (ui.adminTab === 'dispatch') renderDispatch();
+        else if (ui.adminTab === 'more') renderMoreTab();
+        renderMoreTab(); // keeps sidebar user card fresh
+      }
+    }
+
+    // Expose handlers to window for inline onclick/onsubmit attributes
+    Object.assign(window, {
+      switchSide, switchClientTab, switchAdminTab, switchMoreSub, switchAuthMode,
+      ownerQuickLogin, handleSignIn, handleSignUp, signOut, handleAdminAddStaff,
+      openDeleteStaffModal, closeDeleteStaffModal, confirmDeleteStaff,
+      handleClientCodeSubmit, openClientBeoByCode, closeClientBeo, jumpToPayBeo, approveClientBeo,
+      selectPaymentBeo, setGratuity, setPayMode, openGPaySheet, closeGPaySheet, confirmGPayPayment,
+      handleStripeCardPay, handleOnePaySubmit, closeReceiptModal,
+      switchGuideSubTab, handleRiverBooking, setPrepStatus,
+      setPlannerMode, shiftPlannerDate, resetPlannerToday, selectDateInPlanner,
+      saveGatewaySettings, openManualPayModal, closeManualPayModal, submitManualPayment,
+      applyDispatchPreset, runQuickCalc, runGeminiPrompt, handleGeminiFormSubmit,
+      simulateWebsiteLead, approveLead, openWebhookModal, closeWebhookModal,
+      openAddEventModal, closeAddEventModal, previewEventModalCalc, handleAddEvent,
+      toggleNotificationsDrawer, markAllNotifsRead, copyTextToClipboard, renderBeoManager, ui
+    });
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      checkUrlParams();
+      document.getElementById('rb-date').value = ANCHOR_TODAY;
+      switchAuthMode('signin');
+      switchGuideSubTab('plans');
+      switchMoreSub('team');
+      switchClientTab(ui.clientTab);
+      switchSide(ui.side);
+      switchAdminTab('planner');
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
