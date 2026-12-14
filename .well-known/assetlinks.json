@@ -1,1 +1,12 @@
 
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.netlify.hound_creek_app.twa",
+      "sha256_cert_fingerprints":
+        ["10:5C:76:BD:1D:7B:A8:51:CE:4B:3C:F4:13:FB:1E:F3:54:F7:8C:83:CF:AC:73:CA:2C:F8:65:AC:3E:6D:47:1B"]
+    }
+  }
+]
